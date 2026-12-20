@@ -1,0 +1,7 @@
+/* Sin JavaScript: se ve todo el contenido, sin pantalla de entrada ni animaciones que dependen del script */
+.entrada,.hero-pista,.nav-sonido{display:none}
+.firma{height:auto}.firma-fija{position:static;height:auto;padding-block:96px}
+.firma-trazo{stroke-dashoffset:0}.firma-relleno{opacity:1}.firma-texto{opacity:1;transform:none}
+.hero-sello{background:url(sello.svg) center/80% no-repeat}
+
+.contacto-sello{background:url(sello.svg) center/76% no-repeat}

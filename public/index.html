@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miche Studios</title>
+<meta name="claude:search" content="Sitio web del estudio Miche Studios, que diseña y programa webs, tiendas en línea y apps a medida. Portada con un sello rojo de metal en 3D que sigue al cursor delante del logotipo gigante, servicios en bento animados, un sello que se dibuja al hacer scroll, un cotizador por funciones con servicio VIP (+30 %) y una ficha del cliente que prepara la solicitud para WhatsApp o SMS, la presentación del fundador y un contacto con un sello de puntos de tinta. Estética de tinta, papel y sello japonés.">
+<meta name="description" content="Miche Studios diseña y programa webs, tiendas en línea y apps a medida desde Cuba. Precios por funciones desde 90 USD, pago en USD o PayPal. Escríbenos por WhatsApp.">
+<meta name="theme-color" content="#1B1A17">
+<meta property="og:title" content="Miche Studios | Sitios web, tiendas y aplicaciones a medida">
+<meta property="og:description" content="Diseño y desarrollo de sitios web, tiendas en línea y aplicaciones a medida. Precios por funcionalidad, desde 90 USD.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/noto-serif-jp-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lora-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<noscript><link rel="stylesheet" href="sin-js.css"></noscript>
+</head>
+<body>
+
+<!-- Pantalla de entrada: se elige con o sin sonido; el contenido ya está cargado debajo -->
+<div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entrada-titulo">
+  <div class="entrada-caja">
+    <!-- La carga dibuja el sello: primero el trazo, al llegar al 100 % se entinta y pasa un brillo -->
+    <svg class="entrada-sello" viewBox="-3 -3 106 106" aria-hidden="true">
+      <defs>
+        <clipPath id="e-recorte"><path d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z" clip-rule="evenodd"/></clipPath>
+        <linearGradient id="e-luz" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="e-relleno" d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z" fill-rule="evenodd"/>
+      <path class="e-trazo e-marco" pathLength="1" d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z"/>
+      <path class="e-trazo e-anillo" pathLength="1" d="M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z"/>
+      <path class="e-trazo e-anillo" pathLength="1" d="M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z"/>
+      <path class="e-trazo e-glifo" pathLength="1" d="M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z"/>
+      <g clip-path="url(#e-recorte)"><rect class="e-brillo" x="-40" y="-10" width="40" height="120" fill="url(#e-luz)"/></g>
+    </svg>
+    <h1 class="entrada-titulo" id="entrada-titulo">Miche Studios</h1>
+    <p class="entrada-carga"><span id="carga-num">0</span>&thinsp;% <span class="entrada-carga-txt">cargando</span></p>
+    <div class="entrada-botones">
+      <button type="button" class="btn btn-sello" id="entrar-sonido">Entrar con sonido</button>
+      <button type="button" class="btn-texto" id="entrar-silencio">Entrar sin sonido</button>
+    </div>
+    <p class="entrada-nota">Podrás desactivar el sonido en cualquier momento desde el menú superior.</p>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#inicio"><svg class="logo" role="img" aria-label="Miche Studios" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 698.35 100.17"><path d="M5.72 0H89.68A5.72 5.72 0 0 1 95.4 5.72V89.68A5.72 5.72 0 0 1 89.68 95.4H5.72A5.72 5.72 0 0 1 0 89.68V5.72A5.72 5.72 0 0 1 5.72 0Z M10.02 6.11H85.38A3.91 3.91 0 0 1 89.29 10.02V85.38A3.91 3.91 0 0 1 85.38 89.29H10.02A3.91 3.91 0 0 1 6.11 85.38V10.02A3.91 3.91 0 0 1 10.02 6.11Z M10.02 8.2H85.38A1.81 1.81 0 0 1 87.2 10.02V85.38A1.81 1.81 0 0 1 85.38 87.2H10.02A1.81 1.81 0 0 1 8.2 85.38V10.02A1.81 1.81 0 0 1 10.02 8.2Z M 26.13 23.14 V 40.46 C 26.13 52.23 25.38 66.02 17.7 76.92 L 18.26 77.61 C 34 68.16 35.14 52.36 35.2 40.84 V 27.99 L 43.01 27.8 V 76.1 H 44.77 C 49.55 76.1 52.33 74.21 52.39 73.64 V 27.36 C 55.47 27.11 58.37 26.86 61.08 26.61 C 61.46 45.25 62.9 67.16 69.58 77.55 C 70.58 72.13 73.36 68.04 77.64 66.97 L 77.7 66.21 C 67.37 57.96 63.28 43.48 62.15 26.48 L 66.56 25.92 C 68.76 26.8 70.33 26.8 71.15 26.1 L 62.9 17.79 C 56.67 20.44 45.4 23.77 35.26 26.04 L 26.13 23.14 Z" fill="#D7392B" fill-rule="evenodd"/><path d="M 112.4 1.8 V 95.4 H 115.3 C 121.3 95.4 128 91.6 128 90.1 V 6.5 C 130.9 6.1 131.5 5 131.7 3.6 L 112.4 1.8 Z M 148.7 11.1 V 95.3 H 151.5 C 159.2 95.3 163.7 91.8 163.7 90.7 V 87.1 H 233.9 C 235.4 87.1 236.5 86.6 236.8 85.5 C 231.5 81 222.6 74.4 222.6 74.4 L 214.8 84.3 H 163.7 V 13.9 H 229.3 C 230.8 13.9 231.9 13.4 232.2 12.3 C 227.2 8 218.9 1.9 218.9 1.9 L 211.5 11.1 H 165.1 L 148.7 5.2 V 11.1 Z M 280 4.1 261.4 2.3 V 39.5 H 241.8 L 242.6 42.3 H 261.4 V 95.4 H 264.2 C 269.8 95.4 276.3 91.8 276.3 90.3 V 42.3 H 300 V 95.4 H 302.8 C 308.4 95.4 314.9 91.8 314.9 90.3 V 42.3 H 334.6 C 336.1 42.3 337.2 41.8 337.5 40.7 C 332.6 36.2 324.2 29.5 324.2 29.5 L 316.8 39.5 H 314.9 V 6.9 C 317.7 6.5 318.4 5.5 318.6 4.1 L 300 2.3 V 39.5 H 276.3 V 6.9 C 279.1 6.5 279.8 5.5 280 4.1 Z M 416.9 0 C 402.8 8 374.4 18.1 351.1 23.5 L 351.4 24.8 C 361.6 24.1 372.3 22.8 382.7 21.3 V 47.6 L 347.5 51.5 L 348.6 54.2 L 382.7 50.4 V 78.3 C 382.7 89.5 387.6 91.6 401 91.6 H 413.3 C 435.6 91.6 441 89.2 441 82.8 C 441 80 439.8 78.2 435.2 76.5 L 434.8 62.5 H 433.9 C 431.2 69.3 429 74 427.4 76.1 C 426.3 77.2 425.1 77.6 423.4 77.7 C 421.4 77.8 418.2 77.9 414.9 77.9 H 403.1 C 399.1 77.9 397.7 77.2 397.7 74.5 V 48.8 L 438.1 44.3 C 439.5 44.1 440.7 43.4 440.9 42.2 C 434.5 38.1 424.5 32.5 424.5 32.5 L 417.3 43.8 L 397.7 46 V 21.1 V 18.7 C 407.6 16.8 416.7 14.7 424 12.4 C 427.7 13.6 430.1 13.3 431.2 12.2 L 416.9 0 Z" fill="currentColor"/><circle cx="459.2" cy="89.2" r="6.2" fill="#D7392B"/><path d="M 484.04 96.17 Q 481.06 96.17 478.39 95.26 Q 475.71 94.35 474.06 92.61 Q 472.4 90.87 472.4 88.47 Q 472.4 86.72 473.42 85.64 Q 474.43 84.55 475.9 84.55 Q 477.46 84.55 478.35 85.58 Q 479.24 86.6 479.24 87.96 Q 479.24 88.45 479.11 89 Q 478.98 89.54 478.68 90.1 Q 479.17 91.36 480.79 92.13 Q 482.41 92.9 484.02 92.9 Q 487.57 92.9 489.24 91.29 Q 490.9 89.68 490.9 87.02 Q 490.9 85.32 489.68 84 Q 488.45 82.68 486.56 81.49 Q 484.67 80.3 482.62 79.11 Q 480.17 77.64 478.21 76.22 Q 476.25 74.8 475.14 73.13 Q 474.03 71.46 474.03 69.29 Q 474.03 66.75 475.57 64.55 Q 477.11 62.36 479.93 60.99 Q 482.74 59.63 486.54 59.63 Q 489.25 59.63 491.71 60.49 Q 494.17 61.36 495.77 62.95 Q 497.37 64.55 497.37 66.77 Q 497.37 68.36 496.41 69.41 Q 495.45 70.46 493.94 70.46 Q 492.47 70.46 491.57 69.46 Q 490.67 68.47 490.67 67.17 Q 490.67 66.61 490.8 66.09 Q 490.93 65.58 491.23 65.04 Q 490.81 63.99 489.52 63.35 Q 488.22 62.71 486.31 62.71 Q 484.95 62.71 483.61 63.32 Q 482.27 63.92 481.36 65.01 Q 480.45 66.09 480.45 67.61 Q 480.45 68.82 481.14 69.82 Q 481.83 70.81 483.18 71.78 Q 484.53 72.74 486.49 73.96 Q 488.94 75.38 491.52 76.99 Q 494.1 78.6 495.84 80.69 Q 497.58 82.78 497.58 85.76 Q 497.58 88.77 495.85 91.13 Q 494.12 93.49 491.07 94.83 Q 488.01 96.17 484.04 96.17 Z M 516.92 50.3 515.61 60.4 H 525.95 L 525.67 63.78 L 515.29 63.92 Q 515.01 66.72 514.63 69.77 Q 514.26 72.81 513.99 75.79 Q 513.72 78.76 513.52 81.39 Q 513.33 84.01 513.33 85.95 Q 513.33 87.14 513.51 88.46 Q 513.7 89.78 514.4 90.66 Q 515.1 91.55 516.64 91.55 Q 517.29 91.55 518.33 91.26 Q 519.37 90.97 520.63 89.96 Q 521.89 88.96 523.13 86.81 L 525.53 88.35 Q 523.38 92.23 520.68 94.2 Q 517.97 96.17 514.42 96.17 Q 511.32 96.17 509.63 94.86 Q 507.94 93.56 507.26 91.42 Q 506.58 89.29 506.61 86.88 Q 506.65 84.32 506.86 80.69 Q 507.07 77.06 507.47 72.76 Q 507.87 68.45 508.36 63.99 L 502.34 64.06 L 502.69 60.4 Q 507.63 60.4 510 57.76 Q 512.37 55.13 513.58 50.3 H 516.92 Z M 541.7 96.17 Q 538.85 96.17 537.12 94.89 Q 535.38 93.6 534.6 91.4 Q 533.81 89.19 533.81 86.51 Q 533.81 83.03 534.34 79.35 Q 534.86 75.66 535.39 72.37 Q 535.91 69.08 535.91 66.93 Q 535.91 65.65 535.58 64.89 Q 535.24 64.13 534.28 64.13 Q 533.28 64.13 532.09 65.56 Q 530.9 66.98 529.89 70.5 L 527.33 69.85 Q 527.56 68.52 528.25 66.79 Q 528.94 65.07 530.1 63.42 Q 531.27 61.78 532.93 60.7 Q 534.58 59.63 536.78 59.63 Q 539.95 59.63 541.36 61.5 Q 542.77 63.36 542.77 66.79 Q 542.77 68.8 542.45 71.59 Q 542.12 74.38 541.7 77.36 Q 541.28 80.35 540.95 83.12 Q 540.63 85.88 540.63 87.91 Q 540.63 88.77 540.86 89.7 Q 541.09 90.62 541.72 91.22 Q 542.35 91.83 543.47 91.83 Q 545.18 91.83 546.87 90.1 Q 548.56 88.38 550.08 85.45 Q 551.59 82.52 552.81 78.96 Q 554.02 75.4 554.71 71.66 Q 555.4 67.91 555.4 64.55 Q 555.4 63.53 555.36 62.41 Q 555.33 61.29 555.23 60.4 H 562.16 Q 562.26 61.22 562.27 61.67 Q 562.28 62.13 562.28 62.73 Q 562.28 64.02 562.13 65.8 Q 561.98 67.59 561.7 70.18 Q 561.42 72.77 560.93 76.5 Q 560.53 79.84 560.28 81.96 Q 560.04 84.08 559.88 85.36 Q 559.71 86.63 559.65 87.43 Q 559.6 88.24 559.6 88.96 Q 559.6 90.17 559.96 90.9 Q 560.32 91.62 561.18 91.62 Q 562.23 91.62 563.47 90.22 Q 564.71 88.82 565.71 85.3 L 568.28 85.95 Q 568.04 87.28 567.39 89.01 Q 566.74 90.73 565.62 92.38 Q 564.5 94.02 562.89 95.1 Q 561.28 96.17 559.11 96.17 Q 556.49 96.17 555.02 94.56 Q 553.55 92.95 553.55 89.85 Q 553.55 88.03 553.86 86.11 Q 554.16 84.2 554.51 82.08 H 554.35 Q 552.22 87.72 550.15 90.78 Q 548.07 93.84 545.99 95 Q 543.92 96.17 541.7 96.17 Z M 580.9 96.17 Q 577.59 96.17 575.42 94.38 Q 573.25 92.6 572.2 89.57 Q 571.15 86.53 571.15 82.85 Q 571.15 76.06 573.35 70.83 Q 575.56 65.6 580.03 62.62 Q 584.49 59.63 591.19 59.63 Q 592.05 59.63 593.1 59.69 Q 594.15 59.75 594.92 59.86 Q 595.23 57.11 595.5 54.78 Q 595.76 52.44 596.02 50.65 Q 596.28 48.85 596.51 47.89 Q 595.3 47.96 593.93 48.02 Q 592.57 48.08 591.47 48.15 L 591.75 44.51 Q 594.9 44.51 596.77 44.21 Q 598.63 43.9 599.67 43.46 Q 600.71 43.02 601.25 42.55 H 603.86 Q 603.23 46.94 602.56 52.42 Q 601.9 57.9 601.04 65.32 Q 600.55 69.9 600.06 74.33 Q 599.57 78.76 599.24 82.45 Q 598.91 86.14 598.91 88.52 Q 598.91 89.82 599.22 90.75 Q 599.52 91.67 600.52 91.67 Q 601.57 91.67 602.79 90.24 Q 604 88.82 605 85.3 L 607.64 85.95 Q 607.41 87.28 606.73 89.01 Q 606.05 90.73 604.93 92.38 Q 603.81 94.02 602.19 95.1 Q 600.57 96.17 598.4 96.17 Q 595.79 96.17 594.36 94.56 Q 592.94 92.95 592.94 89.85 Q 592.94 88.03 593.15 86.29 Q 593.36 84.55 593.73 82.43 H 593.57 Q 591.75 88.05 589.56 91.04 Q 587.36 94.02 585.15 95.1 Q 582.93 96.17 580.9 96.17 Z M 582.74 91.85 Q 584.82 91.85 586.77 89.59 Q 588.72 87.33 590.32 83.58 Q 591.91 79.84 592.85 75.45 Q 593.38 72.98 593.76 70.02 Q 594.13 67.07 594.5 63.5 Q 593.59 63.15 592.36 63 Q 591.12 62.85 590.09 62.85 Q 587.34 62.85 585.33 64.1 Q 583.33 65.35 581.97 67.42 Q 580.62 69.5 579.81 72.02 Q 579.01 74.54 578.67 77.14 Q 578.33 79.74 578.33 82.03 Q 578.33 86.39 579.37 89.12 Q 580.41 91.85 582.74 91.85 Z M 617.63 59.63 Q 620.8 59.63 622.26 61.69 Q 623.72 63.76 623.72 67.19 Q 623.72 69.15 623.34 71.9 Q 622.97 74.66 622.46 77.76 Q 621.94 80.86 621.57 83.8 Q 621.2 86.74 621.2 89.1 Q 621.2 90.41 621.66 91.04 Q 622.13 91.67 622.99 91.67 Q 624.07 91.67 625.3 90.24 Q 626.54 88.82 627.54 85.3 L 630.11 85.95 Q 629.83 87.42 629.12 89.19 Q 628.41 90.97 627.26 92.54 Q 626.12 94.12 624.5 95.14 Q 622.88 96.17 620.78 96.17 Q 617.35 96.17 615.84 94.35 Q 614.34 92.53 614.34 89.15 Q 614.34 86.42 614.73 83.55 Q 615.13 80.68 615.63 77.81 Q 616.13 74.94 616.53 72.17 Q 616.93 69.41 616.93 66.84 Q 616.93 65.84 616.55 64.98 Q 616.18 64.13 615.25 64.13 Q 614.24 64.13 612.98 65.56 Q 611.72 66.98 610.72 70.5 L 608.15 69.85 Q 608.39 68.52 609.09 66.79 Q 609.79 65.07 610.96 63.42 Q 612.14 61.78 613.79 60.7 Q 615.43 59.63 617.63 59.63 Z M 621.1 43.67 Q 622.95 43.67 624.12 44.95 Q 625.3 46.24 625.26 48.27 Q 625.23 50.23 623.97 51.5 Q 622.71 52.77 620.92 52.77 Q 619.1 52.77 617.9 51.5 Q 616.69 50.23 616.72 48.27 Q 616.76 46.24 618.07 44.95 Q 619.38 43.67 621.1 43.67 Z M 650.81 59.63 Q 654.63 59.63 657.7 61.43 Q 660.77 63.22 662.57 66.68 Q 664.36 70.13 664.36 75.05 Q 664.36 80.63 662.3 85.47 Q 660.23 90.31 656.38 93.24 Q 652.53 96.17 647.07 96.17 Q 642.43 96.17 639.4 94.06 Q 636.36 91.95 634.89 88.35 Q 633.42 84.76 633.42 80.42 Q 633.42 74.77 635.51 70.04 Q 637.6 65.3 641.51 62.46 Q 645.42 59.63 650.81 59.63 Z M 649.76 62.9 Q 647 62.83 644.98 64.89 Q 642.97 66.96 641.86 70.46 Q 640.75 73.96 640.7 78.23 Q 640.66 80.51 640.97 83.06 Q 641.29 85.6 642.09 87.81 Q 642.9 90.01 644.31 91.41 Q 645.72 92.81 647.87 92.86 Q 650.34 92.9 652.07 91.39 Q 653.79 89.87 654.86 87.46 Q 655.92 85.04 656.44 82.31 Q 656.97 79.58 657.04 77.18 Q 657.11 74.91 656.83 72.44 Q 656.55 69.97 655.75 67.8 Q 654.96 65.63 653.51 64.28 Q 652.07 62.94 649.76 62.9 Z M 680.81 96.17 Q 677.83 96.17 675.16 95.26 Q 672.48 94.35 670.83 92.61 Q 669.17 90.87 669.17 88.47 Q 669.17 86.72 670.19 85.64 Q 671.2 84.55 672.67 84.55 Q 674.23 84.55 675.12 85.58 Q 676.01 86.6 676.01 87.96 Q 676.01 88.45 675.88 89 Q 675.75 89.54 675.45 90.1 Q 675.94 91.36 677.56 92.13 Q 679.18 92.9 680.79 92.9 Q 684.34 92.9 686.01 91.29 Q 687.67 89.68 687.67 87.02 Q 687.67 85.32 686.45 84 Q 685.22 82.68 683.33 81.49 Q 681.44 80.3 679.39 79.11 Q 676.94 77.64 674.98 76.22 Q 673.02 74.8 671.91 73.13 Q 670.8 71.46 670.8 69.29 Q 670.8 66.75 672.34 64.55 Q 673.88 62.36 676.7 60.99 Q 679.51 59.63 683.31 59.63 Q 686.02 59.63 688.48 60.49 Q 690.94 61.36 692.54 62.95 Q 694.14 64.55 694.14 66.77 Q 694.14 68.36 693.18 69.41 Q 692.22 70.46 690.71 70.46 Q 689.24 70.46 688.34 69.46 Q 687.44 68.47 687.44 67.17 Q 687.44 66.61 687.57 66.09 Q 687.7 65.58 688 65.04 Q 687.58 63.99 686.29 63.35 Q 684.99 62.71 683.08 62.71 Q 681.72 62.71 680.38 63.32 Q 679.04 63.92 678.13 65.01 Q 677.22 66.09 677.22 67.61 Q 677.22 68.82 677.91 69.82 Q 678.6 70.81 679.95 71.78 Q 681.3 72.74 683.26 73.96 Q 685.71 75.38 688.29 76.99 Q 690.87 78.6 692.61 80.69 Q 694.35 82.78 694.35 85.76 Q 694.35 88.77 692.62 91.13 Q 690.89 93.49 687.84 94.83 Q 684.78 96.17 680.81 96.17 Z" fill="currentColor"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxNmY4ODU4Yy02ODY5LTQ2N2QtYmFhNS1mYjMyZmJjOGJiNTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaG1g0ErKP0z1H+0zcgB/kykAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiZjdhYTljZS01NmVlLTRiMGItODA4Yy03ODdiYjFjY2M3OWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonkpjZmtek0n2l4sGgEr0eAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg88KZg2W380LN4TfIcRj0Q/Z4o3zwy1Q4ICFVuSUnsVakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOB93RLHT5XEP10SF82yMaQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHyXTjvhbSoy9Q4pOHHddTjof57LCKLqnkDbS2CYvxa6ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSl/Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE2Zjg4NThjLTY4NjktNDY3ZC1iYWE1LWZiMzJmYmM4YmI1MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQyM2Q4YmJhLTM2OWEtNDcyYi1iZDExLTc4ZjljOTQzZWU0MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDzwpmDZbfzQs3hN8hxGPRD9nijfPDLVDggIVW5JSexVqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggx3EFZ5UdumUlYNx2Pdb0WX7Q7pFv60u0+YekHx4XxGGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7IRPaX3+fskAbRk0MwhrImwApYS3oU4ceqxG4zOrddd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMPIU5me2waysiwx+D9MEM3ofqGds3CQGkk5BN4Fj8+apE3A2a9tQQ9OCldZzYQgcT2hOo10sBBg/alrz6SFEUY=</c2pa:manifest></metadata></svg>
+</a>
+  <nav class="nav-links" aria-label="Secciones">
+    <a href="#servicios">Servicios</a>
+    <a href="#precios">Precios</a>
+    <a href="#proyectos">Trabajo</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button type="button" class="nav-sonido" id="nav-sonido" aria-pressed="false" aria-label="Sonido">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-parlante" d="M4 9h4l5-4v14l-5-4H4z"/><path class="ico-ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="ico-mute" d="M16 9l6 6M22 9l-6 6"/></svg>
+  </button>
+  <a class="btn btn-nav" href="https://wa.me/5355633280" target="_blank" rel="noopener noreferrer">Escríbenos</a>
+</header>
+
+<main>
+  <!-- Portada: el sello (metal o tinta) delante del logotipo gigante, sobre una malla de color que respira -->
+  <section class="hero grano" id="inicio" aria-labelledby="hero-titulo">
+    <div class="malla" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg class="hero-letras" viewBox="108 -4 338 104" aria-hidden="true"><path d="M 112.4 1.8 V 95.4 H 115.3 C 121.3 95.4 128 91.6 128 90.1 V 6.5 C 130.9 6.1 131.5 5 131.7 3.6 L 112.4 1.8 Z M 148.7 11.1 V 95.3 H 151.5 C 159.2 95.3 163.7 91.8 163.7 90.7 V 87.1 H 233.9 C 235.4 87.1 236.5 86.6 236.8 85.5 C 231.5 81 222.6 74.4 222.6 74.4 L 214.8 84.3 H 163.7 V 13.9 H 229.3 C 230.8 13.9 231.9 13.4 232.2 12.3 C 227.2 8 218.9 1.9 218.9 1.9 L 211.5 11.1 H 165.1 L 148.7 5.2 V 11.1 Z M 280 4.1 261.4 2.3 V 39.5 H 241.8 L 242.6 42.3 H 261.4 V 95.4 H 264.2 C 269.8 95.4 276.3 91.8 276.3 90.3 V 42.3 H 300 V 95.4 H 302.8 C 308.4 95.4 314.9 91.8 314.9 90.3 V 42.3 H 334.6 C 336.1 42.3 337.2 41.8 337.5 40.7 C 332.6 36.2 324.2 29.5 324.2 29.5 L 316.8 39.5 H 314.9 V 6.9 C 317.7 6.5 318.4 5.5 318.6 4.1 L 300 2.3 V 39.5 H 276.3 V 6.9 C 279.1 6.5 279.8 5.5 280 4.1 Z M 416.9 0 C 402.8 8 374.4 18.1 351.1 23.5 L 351.4 24.8 C 361.6 24.1 372.3 22.8 382.7 21.3 V 47.6 L 347.5 51.5 L 348.6 54.2 L 382.7 50.4 V 78.3 C 382.7 89.5 387.6 91.6 401 91.6 H 413.3 C 435.6 91.6 441 89.2 441 82.8 C 441 80 439.8 78.2 435.2 76.5 L 434.8 62.5 H 433.9 C 431.2 69.3 429 74 427.4 76.1 C 426.3 77.2 425.1 77.6 423.4 77.7 C 421.4 77.8 418.2 77.9 414.9 77.9 H 403.1 C 399.1 77.9 397.7 77.2 397.7 74.5 V 48.8 L 438.1 44.3 C 439.5 44.1 440.7 43.4 440.9 42.2 C 434.5 38.1 424.5 32.5 424.5 32.5 L 417.3 43.8 L 397.7 46 V 21.1 V 18.7 C 407.6 16.8 416.7 14.7 424 12.4 C 427.7 13.6 430.1 13.3 431.2 12.2 L 416.9 0 Z"/></svg>
+    <div class="hero-sello" id="hero-sello">
+      <canvas id="tinta" class="tinta" role="img" aria-label="Sello rojo de Miche Studios hecho de puntos de tinta"></canvas>
+    </div>
+    <p class="hero-pista" id="hero-pista" aria-hidden="true">Desliza el cursor o el dedo sobre el sello</p>
+    <div class="hero-pie">
+      <h2 class="hero-titulo" id="hero-titulo">Firmamos lo que construimos.</h2>
+      <div class="hero-lado">
+        <p class="hero-texto">Diseñamos y desarrollamos sitios web, tiendas en línea y aplicaciones a la medida de cada negocio, con una identidad visual propia y un código pensado para cargar rápido y resistir ataques.</p>
+        <div class="hero-acciones">
+          <a class="btn btn-sello" href="https://wa.me/5355633280" target="_blank" rel="noopener noreferrer">Solicitar presupuesto</a>
+          <a class="btn btn-linea" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dos franjas que se cruzan: la roja con los servicios y otra de tinta en sentido contrario -->
+  <div class="franjas" aria-hidden="true">
+    <div class="franja franja-tinta"><div class="franja-pista">
+      <span>Diseño</span><i></i><span>Código</span><i></i><span>Seguridad</span><i></i><span>Velocidad</span><i></i><span>Hecho en Cuba</span><i></i>
+      <span>Diseño</span><i></i><span>Código</span><i></i><span>Seguridad</span><i></i><span>Velocidad</span><i></i><span>Hecho en Cuba</span><i></i>
+    </div></div>
+    <div class="franja franja-roja"><div class="franja-pista">
+      <span>Sitios web</span><i></i><span>Tiendas en línea</span><i></i><span>Aplicaciones a medida</span><i></i><span>Seguridad</span><i></i><span>Rendimiento y SEO</span><i></i><span>Mantenimiento</span><i></i>
+      <span>Sitios web</span><i></i><span>Tiendas en línea</span><i></i><span>Aplicaciones a medida</span><i></i><span>Seguridad</span><i></i><span>Rendimiento y SEO</span><i></i><span>Mantenimiento</span><i></i>
+    </div></div>
+  </div>
+
+  <!-- Servicios: cada uno con su propia animación -->
+  <section class="servicios" id="servicios" aria-labelledby="servicios-titulo">
+    <div class="sec-cabeza">
+      <h2 id="servicios-titulo">Servicios</h2>
+      <p>La mayoría de los proyectos combinan varios de estos servicios. Los presupuestamos en conjunto y los entregamos como un solo trabajo.</p>
+    </div>
+    <ul class="serv-lista bento">
+      <li class="serv serv-claro serv-ancha">
+        <div class="serv-lienzo"><canvas class="serv-anim" data-anim="web" data-tono="claro" aria-hidden="true"></canvas></div>
+        <div class="serv-texto">
+          <h3>Sitios web corporativos</h3>
+          <p>Una presentación clara de tu negocio, legible en cualquier pantalla. Antes de diseñar definimos contigo qué debe comunicar el sitio y qué acción esperas de cada visitante.</p>
+        </div>
+      </li>
+      <li class="serv serv-claro">
+        <div class="serv-lienzo"><canvas class="serv-anim" data-anim="tienda" data-tono="claro" aria-hidden="true"></canvas></div>
+        <div class="serv-texto">
+          <h3>Tiendas en línea</h3>
+          <p>Catálogo, carrito y cobro con los métodos de pago que usan tus clientes, como QvaPay. Desde tu propio panel gestionas productos, pedidos y pagos sin depender de nosotros.</p>
+        </div>
+      </li>
+      <li class="serv serv-oscuro">
+        <div class="serv-lienzo"><canvas class="serv-anim" data-anim="ascii" data-tono="oscuro" aria-hidden="true"></canvas></div>
+        <div class="serv-texto">
+          <h3>Aplicaciones web a medida</h3>
+          <p>Sistemas de reservas, control de inventario, paneles internos o portales para clientes. Si hoy resuelves una tarea a mano o en hojas de cálculo, la convertimos en una herramienta adaptada a tu forma de trabajar.</p>
+        </div>
+      </li>
+      <li class="serv serv-claro">
+        <div class="serv-lienzo"><canvas class="serv-anim" data-anim="seguridad" data-tono="claro" aria-hidden="true"></canvas></div>
+        <div class="serv-texto">
+          <h3>Seguridad y pruebas</h3>
+          <p>Antes de cada lanzamiento auditamos los fallos más frecuentes en tiendas y aplicaciones, como precios manipulables desde el navegador, pagos simulados, claves expuestas o paneles sin protección. Probamos cada sistema con las mismas técnicas que emplearía un atacante.</p>
+        </div>
+      </li>
+      <li class="serv serv-rojo">
+        <div class="serv-lienzo"><canvas class="serv-anim" data-anim="velocidad" data-tono="rojo" aria-hidden="true"></canvas></div>
+        <div class="serv-texto">
+          <h3>Rendimiento y posicionamiento</h3>
+          <p>Una página lenta pierde visitas antes de terminar de cargar. Optimizamos cada sitio para que responda rápido incluso con conexiones limitadas y lo estructuramos para que Google lo indexe y lo muestre a quien busca lo que ofreces.</p>
+        </div>
+      </li>
+      <li class="serv serv-oscuro serv-ancha serv-final">
+        <div class="serv-lienzo"><canvas class="serv-anim" data-anim="pulso" data-tono="oscuro" aria-hidden="true"></canvas></div>
+        <div class="serv-texto">
+          <h3>Mantenimiento</h3>
+          <p>Tras la publicación nos ocupamos de las copias de seguridad, las actualizaciones y los cambios que el negocio vaya necesitando. Supervisamos el sitio de forma continua y, si surge una incidencia, la resolvemos nosotros.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- El sello se dibuja con el scroll -->
+  <section class="firma" id="firma" aria-labelledby="firma-titulo">
+    <div class="firma-fija">
+      <svg class="firma-svg" id="firma-svg" viewBox="-4 -4 108 108" aria-hidden="true">
+        <path class="firma-relleno" d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z" fill-rule="evenodd"/>
+        <path class="firma-trazo" pathLength="1" d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z"/>
+        <path class="firma-trazo" pathLength="1" d="M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z"/>
+        <path class="firma-trazo" pathLength="1" d="M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z"/>
+        <path class="firma-trazo firma-glifo" pathLength="1" d="M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z"/>
+      </svg>
+      <div class="firma-texto">
+        <h2 id="firma-titulo">Cada proyecto lleva nuestra firma.</h2>
+        <p>Todos los sitios que entregamos llevan el crédito de Miche Studios en el pie de página, y respondemos por cada uno de ellos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso en cuatro pasos -->
+  <section class="proceso" id="proceso" aria-labelledby="proceso-titulo">
+    <div class="sec-cabeza">
+      <h2 id="proceso-titulo">Cómo trabajamos</h2>
+      <p>El proyecto avanza en cuatro etapas. Al cerrar cada una te mostramos el resultado y acordamos contigo el paso siguiente.</p>
+    </div>
+    <ol class="pasos">
+      <li class="paso">
+        <svg class="paso-forma f-hablar" viewBox="0 0 120 80" aria-hidden="true"><circle cx="46" cy="40" r="26"/><circle cx="74" cy="40" r="26"/></svg>
+        <span class="paso-num">1</span>
+        <h3>Conversación inicial</h3>
+        <details><summary>Ver detalle</summary><p>Analizamos qué ofreces, a quién te diriges y qué esperas que haga el visitante. De esa conversación sale una propuesta con las secciones, las funciones y el presupuesto por escrito.</p></details>
+      </li>
+      <li class="paso">
+        <svg class="paso-forma f-disenar" viewBox="0 0 120 80" aria-hidden="true"><rect x="22" y="12" width="76" height="56" rx="3"/><path d="M22 28h76M46 28v40"/></svg>
+        <span class="paso-num">2</span>
+        <h3>Diseño</h3>
+        <details><summary>Ver detalle</summary><p>Te presentamos el diseño en su versión móvil y de escritorio antes de escribir una línea de código, e incorporamos tus observaciones hasta que el resultado represente a tu negocio.</p></details>
+      </li>
+      <li class="paso">
+        <svg class="paso-forma f-programar" viewBox="0 0 120 80" aria-hidden="true"><path d="M44 18L22 40l22 22M76 18l22 22-22 22M66 14L54 66"/></svg>
+        <span class="paso-num">3</span>
+        <h3>Desarrollo y pruebas</h3>
+        <details><summary>Ver detalle</summary><p>Desarrollamos el sitio y verificamos formularios, pagos, velocidad y seguridad. Durante esta etapa puedes seguir el avance desde un enlace privado.</p></details>
+      </li>
+      <li class="paso">
+        <svg class="paso-forma f-publicar" viewBox="0 0 120 80" aria-hidden="true"><rect x="38" y="8" width="44" height="44" rx="4"/><path d="M28 72h64"/></svg>
+        <span class="paso-num">4</span>
+        <h3>Publicación</h3>
+        <details><summary>Ver detalle</summary><p>Publicamos el sitio con tu dominio, te enseñamos a administrarlo y seguimos disponibles para lo que necesites más adelante.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Precios: cotizador por funciones -->
+  <section class="precios" id="precios" aria-labelledby="precios-titulo">
+    <div class="sec-cabeza">
+      <h2 id="precios-titulo">Precios</h2>
+      <p>Cotizamos según las funciones que requiere cada proyecto. Elige el tipo de sitio y las funciones adicionales, déjanos tus datos y envíanos la solicitud: te responderemos con un presupuesto por escrito.</p>
+    </div>
+    <form class="cotizador" id="cotizador" novalidate>
+      <div class="cot-opciones">
+        <fieldset class="cot-grupo">
+          <legend>Tipo de proyecto</legend>
+          <label class="cot-base"><input type="radio" name="base" value="landing" data-nombre="Landing page" data-precio="90" data-dias="5-7" checked><span class="cot-nombre">Landing page</span><span class="cot-precio">desde 90 USD</span><span class="cot-desc">Una sola página para presentar tu negocio, un evento o una oferta.</span><span class="cot-plazo">5 a 7 días</span></label>
+          <label class="cot-base"><input type="radio" name="base" value="web" data-nombre="Web para negocio" data-precio="180" data-dias="10-14"><span class="cot-nombre">Web para negocio</span><span class="cot-precio">desde 180 USD</span><span class="cot-desc">Hasta cinco secciones: inicio, servicios, galería, quiénes somos y contacto.</span><span class="cot-plazo">10 a 14 días</span></label>
+          <label class="cot-base"><input type="radio" name="base" value="tienda" data-nombre="Tienda en línea" data-precio="350" data-dias="21-28"><span class="cot-nombre">Tienda en línea</span><span class="cot-precio">desde 350 USD</span><span class="cot-desc">Catálogo, carrito, gestión de pedidos y un panel para administrar productos y ventas.</span><span class="cot-plazo">3 a 4 semanas</span></label>
+          <label class="cot-base"><input type="radio" name="base" value="app" data-nombre="Aplicación web a medida" data-precio="600" data-dias="28-56"><span class="cot-nombre">Aplicación web a medida</span><span class="cot-precio">desde 600 USD</span><span class="cot-desc">Sistemas de reservas, inventarios o portales para clientes, diseñados según tus procesos.</span><span class="cot-plazo">4 a 8 semanas</span></label>
+        </fieldset>
+        <fieldset class="cot-grupo">
+          <legend>Funciones adicionales <span class="cot-leyenda">(opcionales)</span></legend>
+          <div class="cot-extras">
+            <label class="cot-extra"><input type="checkbox" name="extra" data-nombre="Sección adicional" data-precio="25" data-dias="2"><span>Página o sección adicional</span><span class="cot-mas">+25 USD</span></label>
+            <label class="cot-extra"><input type="checkbox" name="extra" data-nombre="Panel para editar contenido" data-precio="60" data-dias="4" data-incluido="tienda app"><span>Panel para editar textos e imágenes</span><span class="cot-mas">+60 USD</span></label>
+            <label class="cot-extra"><input type="checkbox" name="extra" data-nombre="Cuentas de usuario" data-precio="70" data-dias="4" data-incluido="app"><span>Cuentas de usuario con inicio de sesión</span><span class="cot-mas">+70 USD</span></label>
+            <label class="cot-extra"><input type="checkbox" name="extra" data-nombre="Pagos en línea" data-precio="80" data-dias="4"><span>Pagos en línea</span><span class="cot-mas">+80 USD</span></label>
+            <label class="cot-extra"><input type="checkbox" name="extra" data-nombre="Reservas y citas" data-precio="90" data-dias="5"><span>Reservas y citas</span><span class="cot-mas">+90 USD</span></label>
+            <label class="cot-extra"><input type="checkbox" name="extra" data-nombre="Segundo idioma" data-precio="50" data-dias="3"><span>Versión en un segundo idioma</span><span class="cot-mas">+50 USD</span></label>
+            <label class="cot-extra"><input type="checkbox" name="extra" data-nombre="Blog" data-precio="45" data-dias="3"><span>Blog o sección de noticias</span><span class="cot-mas">+45 USD</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="cot-grupo">
+          <legend>Servicio posterior</legend>
+          <label class="cot-extra cot-mant"><input type="checkbox" name="mant" data-precio="20"><span>Mantenimiento y alojamiento<small>Hosting, copias de seguridad, supervisión y hasta tres ajustes menores al mes.</small></span><span class="cot-mas">20 USD al mes</span></label>
+        </fieldset>
+        <fieldset class="cot-grupo">
+          <legend>Prioridad</legend>
+          <div class="cot-vip">
+            <label class="vip-cabeza"><input type="checkbox" name="vip" data-recargo="30" aria-describedby="vip-desc"><span class="vip-nombre">Servicio VIP</span><span class="vip-precio">+30 % sobre lo contratado</span></label>
+            <div class="vip-cuerpo" id="vip-desc">
+              <p>Tu proyecto pasa al primer lugar de nuestra agenda y recibe la máxima dedicación de principio a fin.</p>
+              <ul>
+                <li>La mitad de espera: recibes tu proyecto en un 50 % menos de tiempo.</li>
+                <li>Respuesta el mismo día a tus mensajes.</li>
+                <li>Tres rondas de ajustes sobre el diseño en lugar de dos.</li>
+                <li>Auditoría ampliada de seguridad, velocidad y accesibilidad antes de publicar.</li>
+                <li>Informe de entrega con los accesos, una guía de uso y el resultado de las pruebas.</li>
+              </ul>
+              <p class="vip-nota">Para cumplir los plazos, atendemos un solo proyecto VIP a la vez; si hay uno en curso, te indicamos cuándo podemos empezar el tuyo. La fecha de entrega queda fijada por escrito en el presupuesto. El recargo se aplica también al mantenimiento, si lo contratas.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="cot-grupo cot-datos">
+          <legend>Tus datos para el presupuesto</legend>
+          <p class="cot-ayuda">Los campos con asterisco son necesarios. Con ellos preparamos el presupuesto sin tener que preguntarte lo básico.</p>
+          <div class="campo">
+            <label for="d-nombre">Nombre y apellidos <span aria-hidden="true">*</span></label>
+            <input id="d-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-nombre">
+            <p class="campo-error" id="e-nombre"></p>
+          </div>
+          <div class="campo">
+            <label for="d-negocio">Negocio o marca</label>
+            <input id="d-negocio" name="negocio" type="text" autocomplete="organization" maxlength="80" placeholder="Por ejemplo: Panadería La Espiga">
+          </div>
+          <div class="campo">
+            <label for="d-lugar">País y ciudad <span aria-hidden="true">*</span></label>
+            <input id="d-lugar" name="lugar" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="e-lugar">
+            <p class="campo-error" id="e-lugar"></p>
+          </div>
+          <div class="campo">
+            <label for="d-correo">Correo electrónico</label>
+            <input id="d-correo" name="correo" type="email" autocomplete="email" maxlength="100" aria-describedby="e-correo" placeholder="Para enviarte el presupuesto por escrito">
+            <p class="campo-error" id="e-correo"></p>
+          </div>
+          <div class="campo campo-ancho">
+            <label for="d-idea">¿Qué necesitas? <span aria-hidden="true">*</span></label>
+            <textarea id="d-idea" name="idea" rows="4" minlength="20" maxlength="600" required aria-describedby="d-idea-ayuda e-idea" placeholder="Cuéntanos a qué se dedica tu negocio, qué quieres lograr con la web y si hay algo que no puede faltar."></textarea>
+            <p class="campo-ayuda" id="d-idea-ayuda"><span id="d-idea-cuenta">0</span> de 600 caracteres</p>
+            <p class="campo-error" id="e-idea"></p>
+          </div>
+          <details class="cot-mas-datos campo-ancho">
+            <summary>Añadir más detalles <span>(opcional)</span></summary>
+            <div class="cot-mas-rejilla">
+              <div class="campo">
+                <label for="d-cuando">¿Para cuándo lo necesitas?</label>
+                <select id="d-cuando" name="cuando">
+                  <option value="">Sin fecha concreta</option>
+                  <option>En el próximo mes</option>
+                  <option>En los próximos tres meses</option>
+                  <option>Lo antes posible</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="d-pago">Forma de pago preferida</label>
+                <select id="d-pago" name="pago">
+                  <option value="">Aún no lo sé</option>
+                  <option>Dólares (USD)</option>
+                  <option>PayPal</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="d-tel">Otro teléfono de contacto</label>
+                <input id="d-tel" name="tel" type="tel" autocomplete="tel" maxlength="30" placeholder="Si es distinto al del mensaje">
+              </div>
+              <div class="campo">
+                <label for="d-ref">Webs que te gustan como referencia</label>
+                <input id="d-ref" name="ref" type="text" maxlength="200" inputmode="url" placeholder="Enlaces o nombres, separados por comas">
+              </div>
+              <fieldset class="campo campo-ancho campo-tengo">
+                <legend>Ya tengo</legend>
+                <label><input type="checkbox" name="tengo" value="logo"> Logo</label>
+                <label><input type="checkbox" name="tengo" value="dominio"> Dominio</label>
+                <label><input type="checkbox" name="tengo" value="textos"> Textos</label>
+                <label><input type="checkbox" name="tengo" value="fotos"> Fotos</label>
+              </fieldset>
+            </div>
+          </details>
+          <p class="cot-privacidad campo-ancho">Esta web no guarda tus datos. Se usan solo para generar tu PDF firmado y el mensaje que tú decides enviar. Más información en el <a href="aviso-legal.html">aviso legal</a>.</p>
+        </fieldset>
+      </div>
+      <aside class="cot-resumen" id="cot-resumen">
+        <div class="cot-cifras" aria-live="polite" aria-atomic="true">
+          <p class="cot-etq">Precio de partida <span class="cot-insignia" id="cot-insignia" hidden>VIP</span></p>
+          <p class="cot-total"><span id="cot-total">90</span>&nbsp;USD</p>
+          <p class="cot-linea" id="cot-vip-linea" hidden></p>
+          <p class="cot-linea" id="cot-plazo">Entrega estimada: de 5 a 7 días.</p>
+          <p class="cot-linea" id="cot-mensual" hidden></p>
+        </div>
+        <button class="btn btn-sello cot-boton" type="submit" value="pdf">Generar mi solicitud en PDF</button>
+        <p class="cot-estado" id="cot-estado" role="status"></p>
+        <div class="cot-envio" id="cot-envio" hidden>
+          <p class="cot-folio">Solicitud <strong id="cot-folio"></strong></p>
+          <p class="cot-paso">Envíanosla para empezar. Si usas WhatsApp o SMS, adjunta el PDF que se acaba de descargar.</p>
+          <button class="btn btn-papel" type="submit" value="compartir" id="cot-compartir" hidden>Compartir el PDF</button>
+          <button class="btn btn-sello" type="submit" value="whatsapp">Enviar por WhatsApp</button>
+          <div class="cot-otras">
+            <button class="btn btn-linea" type="submit" value="sms">Enviar por SMS</button>
+            <button class="btn btn-linea" type="submit" value="copiar">Copiar resumen</button>
+          </div>
+        </div>
+        <p class="cot-nota">El precio definitivo se fija por escrito antes de comenzar el trabajo.</p>
+      </aside>
+    </form>
+
+    <div class="faq">
+      <h3>Preguntas frecuentes</h3>
+      <div class="faq-lista">
+        <details><summary>¿El precio mostrado es definitivo?</summary><p>Es el punto de partida. Tras una primera conversación te enviamos un presupuesto por escrito con cada función detallada, y ese precio se mantiene mientras el alcance del proyecto no cambie.</p></details>
+        <details><summary>¿Qué formas de pago aceptan?</summary><p>Dólares estadounidenses (USD) y PayPal. El 50 % se abona al inicio del proyecto y el 50 % restante en la entrega, antes de publicar el sitio.</p></details>
+        <details><summary>¿Qué es el servicio VIP?</summary><p>Una modalidad prioritaria que añade un 30 % al precio de lo que contratas. Tu proyecto pasa al primer lugar de la agenda, se entrega con un 50 % menos de espera, respondemos tus mensajes el mismo día, tienes una ronda de ajustes adicional y, antes de publicar, realizamos una auditoría ampliada con un informe de entrega. Atendemos un solo proyecto VIP a la vez y la fecha de entrega queda fijada por escrito en el presupuesto.</p></details>
+        <details><summary>¿Qué incluye el precio?</summary><p>El diseño a medida, la adaptación a teléfonos y computadoras, la revisión de seguridad y rendimiento, dos rondas de ajustes sobre el diseño y la publicación del sitio.</p></details>
+        <details><summary>¿Están incluidos el alojamiento y el dominio?</summary><p>El alojamiento forma parte del plan de mantenimiento, que es opcional y cuesta 20 USD al mes. El dominio (por ejemplo, tunegocio.com) se contrata aparte por entre 10 y 20 USD al año y se registra a tu nombre.</p></details>
+        <details><summary>¿Quién es el propietario del sitio?</summary><p>Tú. Una vez completado el pago te entregamos el código fuente y todos los accesos, de modo que puedes continuar con nosotros o con otro proveedor.</p></details>
+        <details><summary>¿Puedo solicitar cambios más adelante?</summary><p>Sí. Los ajustes menores están cubiertos por el plan de mantenimiento, y las funciones nuevas se cotizan con el mismo sistema de precios por funcionalidad.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quién está detrás -->
+  <section class="nosotros" id="nosotros" aria-labelledby="nosotros-titulo">
+    <figure class="foto">
+      <img src="julio.jpg" width="600" height="800" alt="Julio César, fundador de Miche Studios" loading="lazy" decoding="async">
+      <svg class="foto-sello" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z" fill-rule="evenodd"/></svg>
+    </figure>
+    <div class="nosotros-texto">
+      <h2 id="nosotros-titulo">Hola, soy Julio César.</h2>
+      <p>Fundé Miche Studios con un objetivo concreto: que los negocios cuenten con sitios web cuidados en lo visual y sólidos en lo técnico. Curso Ingeniería Automática en la Universidad de Oriente, en Santiago de Cuba, una carrera que me enseñó a diseñar sistemas, medir su comportamiento y probarlos antes de ponerlos en marcha. Aplico ese mismo método a cada proyecto web.</p>
+      <p>Desarrollo con JavaScript y Node.js y acompaño cada proyecto de principio a fin. Cuando escribes a Miche Studios, tratas directamente con quien diseña y programa tu sitio.</p>
+      <p class="firma-julio">Julio César<span>Fundador y desarrollador de Miche Studios</span></p>
+    </div>
+  </section>
+
+  <!-- Proyecto reciente -->
+  <section class="proyectos" id="proyectos" aria-labelledby="proyectos-titulo">
+    <div class="sec-cabeza">
+      <h2 id="proyectos-titulo">Proyectos</h2>
+    </div>
+    <article class="caso">
+      <div class="caso-vista" aria-hidden="true">
+        <div class="zb">
+          <div class="zb-navegador"><span></span><span></span><span></span><p>zona-beats2.up.railway.app</p></div>
+          <div class="zb-barra"><span class="zb-punto"></span>ZONA BEATS<em>¿Produces? <b>Vende tus beats</b></em></div>
+          <div class="zb-cuerpo">
+            <div class="zb-pestanas"><b>Beats</b><span>Playlist</span><span>VIP</span><span>Packs</span><span>Productores</span></div>
+            <div class="zb-titulo">ZONA BEATS</div>
+            <p class="zb-vivo">En línea</p>
+            <div class="zb-onda" id="zb-onda"></div>
+            <div class="zb-botones"><span class="zb-play"></span><span class="zb-pill">Comprar licencia</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="caso-texto">
+        <h3>Zona Beats</h3>
+        <p class="caso-intro">Plataforma de venta de beats para un productor musical, abierta también a otros productores que publican y venden su catálogo.</p>
+        <ul class="caso-lista">
+          <li>Cobros con QvaPay y precios en varias monedas</li>
+          <li>Licencias con un código de verificación público</li>
+          <li>Marca de agua en las muestras de audio</li>
+          <li>Control de originalidad antes de publicar cada beat</li>
+          <li>Portal para productores y panel de administración</li>
+        </ul>
+        <p class="caso-pie">En línea desde 2026.</p>
+        <a class="btn btn-linea-tinta" href="https://zona-beats2.up.railway.app/" target="_blank" rel="noopener noreferrer">Visitar la tienda</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Contacto: tipografía gigante y el sello de tinta, que se reúne al llegar -->
+  <section class="contacto grano" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="malla malla-contacto" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="contacto-texto">
+      <h2 id="contacto-titulo">Hablemos de tu proyecto.</h2>
+      <p>Escríbenos por WhatsApp y cuéntanos qué necesitas, aunque la idea todavía no esté definida. Te responderemos con algunas preguntas para entender el proyecto y, a partir de ahí, con un presupuesto.</p>
+      <div class="contacto-botones">
+        <a class="btn btn-papel" href="https://wa.me/5355633280" target="_blank" rel="noopener noreferrer">WhatsApp<span class="btn-sub">+53 5563 3280</span></a>
+        <a class="btn btn-linea-papel" href="https://www.instagram.com/jc___michel/" target="_blank" rel="noopener noreferrer">Instagram<span class="btn-sub">@jc___michel</span></a>
+      </div>
+    </div>
+    <div class="contacto-sello">
+      <canvas id="tinta-contacto" class="tinta" role="img" aria-label="Sello de Miche Studios hecho de puntos de tinta"></canvas>
+      <p class="hero-pista" aria-hidden="true">Toca el sello para salpicar la tinta</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie-fila">
+    <p>© 2026 Miche Studios. Hecho en Cuba.</p>
+    <nav aria-label="Pie de página">
+      <a href="#servicios">Servicios</a>
+      <a href="#precios">Precios</a>
+      <a href="#proyectos">Trabajo</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a href="aviso-legal.html">Aviso legal y privacidad</a>
+    </nav>
+  </div>
+  <a class="pie-logo" href="#inicio" aria-label="Miche Studios, volver al inicio"><svg class="logo" role="img" aria-label="Miche Studios" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 698.35 100.17"><path d="M5.72 0H89.68A5.72 5.72 0 0 1 95.4 5.72V89.68A5.72 5.72 0 0 1 89.68 95.4H5.72A5.72 5.72 0 0 1 0 89.68V5.72A5.72 5.72 0 0 1 5.72 0Z M10.02 6.11H85.38A3.91 3.91 0 0 1 89.29 10.02V85.38A3.91 3.91 0 0 1 85.38 89.29H10.02A3.91 3.91 0 0 1 6.11 85.38V10.02A3.91 3.91 0 0 1 10.02 6.11Z M10.02 8.2H85.38A1.81 1.81 0 0 1 87.2 10.02V85.38A1.81 1.81 0 0 1 85.38 87.2H10.02A1.81 1.81 0 0 1 8.2 85.38V10.02A1.81 1.81 0 0 1 10.02 8.2Z M 26.13 23.14 V 40.46 C 26.13 52.23 25.38 66.02 17.7 76.92 L 18.26 77.61 C 34 68.16 35.14 52.36 35.2 40.84 V 27.99 L 43.01 27.8 V 76.1 H 44.77 C 49.55 76.1 52.33 74.21 52.39 73.64 V 27.36 C 55.47 27.11 58.37 26.86 61.08 26.61 C 61.46 45.25 62.9 67.16 69.58 77.55 C 70.58 72.13 73.36 68.04 77.64 66.97 L 77.7 66.21 C 67.37 57.96 63.28 43.48 62.15 26.48 L 66.56 25.92 C 68.76 26.8 70.33 26.8 71.15 26.1 L 62.9 17.79 C 56.67 20.44 45.4 23.77 35.26 26.04 L 26.13 23.14 Z" fill="#D7392B" fill-rule="evenodd"/><path d="M 112.4 1.8 V 95.4 H 115.3 C 121.3 95.4 128 91.6 128 90.1 V 6.5 C 130.9 6.1 131.5 5 131.7 3.6 L 112.4 1.8 Z M 148.7 11.1 V 95.3 H 151.5 C 159.2 95.3 163.7 91.8 163.7 90.7 V 87.1 H 233.9 C 235.4 87.1 236.5 86.6 236.8 85.5 C 231.5 81 222.6 74.4 222.6 74.4 L 214.8 84.3 H 163.7 V 13.9 H 229.3 C 230.8 13.9 231.9 13.4 232.2 12.3 C 227.2 8 218.9 1.9 218.9 1.9 L 211.5 11.1 H 165.1 L 148.7 5.2 V 11.1 Z M 280 4.1 261.4 2.3 V 39.5 H 241.8 L 242.6 42.3 H 261.4 V 95.4 H 264.2 C 269.8 95.4 276.3 91.8 276.3 90.3 V 42.3 H 300 V 95.4 H 302.8 C 308.4 95.4 314.9 91.8 314.9 90.3 V 42.3 H 334.6 C 336.1 42.3 337.2 41.8 337.5 40.7 C 332.6 36.2 324.2 29.5 324.2 29.5 L 316.8 39.5 H 314.9 V 6.9 C 317.7 6.5 318.4 5.5 318.6 4.1 L 300 2.3 V 39.5 H 276.3 V 6.9 C 279.1 6.5 279.8 5.5 280 4.1 Z M 416.9 0 C 402.8 8 374.4 18.1 351.1 23.5 L 351.4 24.8 C 361.6 24.1 372.3 22.8 382.7 21.3 V 47.6 L 347.5 51.5 L 348.6 54.2 L 382.7 50.4 V 78.3 C 382.7 89.5 387.6 91.6 401 91.6 H 413.3 C 435.6 91.6 441 89.2 441 82.8 C 441 80 439.8 78.2 435.2 76.5 L 434.8 62.5 H 433.9 C 431.2 69.3 429 74 427.4 76.1 C 426.3 77.2 425.1 77.6 423.4 77.7 C 421.4 77.8 418.2 77.9 414.9 77.9 H 403.1 C 399.1 77.9 397.7 77.2 397.7 74.5 V 48.8 L 438.1 44.3 C 439.5 44.1 440.7 43.4 440.9 42.2 C 434.5 38.1 424.5 32.5 424.5 32.5 L 417.3 43.8 L 397.7 46 V 21.1 V 18.7 C 407.6 16.8 416.7 14.7 424 12.4 C 427.7 13.6 430.1 13.3 431.2 12.2 L 416.9 0 Z" fill="currentColor"/><circle cx="459.2" cy="89.2" r="6.2" fill="#D7392B"/><path d="M 484.04 96.17 Q 481.06 96.17 478.39 95.26 Q 475.71 94.35 474.06 92.61 Q 472.4 90.87 472.4 88.47 Q 472.4 86.72 473.42 85.64 Q 474.43 84.55 475.9 84.55 Q 477.46 84.55 478.35 85.58 Q 479.24 86.6 479.24 87.96 Q 479.24 88.45 479.11 89 Q 478.98 89.54 478.68 90.1 Q 479.17 91.36 480.79 92.13 Q 482.41 92.9 484.02 92.9 Q 487.57 92.9 489.24 91.29 Q 490.9 89.68 490.9 87.02 Q 490.9 85.32 489.68 84 Q 488.45 82.68 486.56 81.49 Q 484.67 80.3 482.62 79.11 Q 480.17 77.64 478.21 76.22 Q 476.25 74.8 475.14 73.13 Q 474.03 71.46 474.03 69.29 Q 474.03 66.75 475.57 64.55 Q 477.11 62.36 479.93 60.99 Q 482.74 59.63 486.54 59.63 Q 489.25 59.63 491.71 60.49 Q 494.17 61.36 495.77 62.95 Q 497.37 64.55 497.37 66.77 Q 497.37 68.36 496.41 69.41 Q 495.45 70.46 493.94 70.46 Q 492.47 70.46 491.57 69.46 Q 490.67 68.47 490.67 67.17 Q 490.67 66.61 490.8 66.09 Q 490.93 65.58 491.23 65.04 Q 490.81 63.99 489.52 63.35 Q 488.22 62.71 486.31 62.71 Q 484.95 62.71 483.61 63.32 Q 482.27 63.92 481.36 65.01 Q 480.45 66.09 480.45 67.61 Q 480.45 68.82 481.14 69.82 Q 481.83 70.81 483.18 71.78 Q 484.53 72.74 486.49 73.96 Q 488.94 75.38 491.52 76.99 Q 494.1 78.6 495.84 80.69 Q 497.58 82.78 497.58 85.76 Q 497.58 88.77 495.85 91.13 Q 494.12 93.49 491.07 94.83 Q 488.01 96.17 484.04 96.17 Z M 516.92 50.3 515.61 60.4 H 525.95 L 525.67 63.78 L 515.29 63.92 Q 515.01 66.72 514.63 69.77 Q 514.26 72.81 513.99 75.79 Q 513.72 78.76 513.52 81.39 Q 513.33 84.01 513.33 85.95 Q 513.33 87.14 513.51 88.46 Q 513.7 89.78 514.4 90.66 Q 515.1 91.55 516.64 91.55 Q 517.29 91.55 518.33 91.26 Q 519.37 90.97 520.63 89.96 Q 521.89 88.96 523.13 86.81 L 525.53 88.35 Q 523.38 92.23 520.68 94.2 Q 517.97 96.17 514.42 96.17 Q 511.32 96.17 509.63 94.86 Q 507.94 93.56 507.26 91.42 Q 506.58 89.29 506.61 86.88 Q 506.65 84.32 506.86 80.69 Q 507.07 77.06 507.47 72.76 Q 507.87 68.45 508.36 63.99 L 502.34 64.06 L 502.69 60.4 Q 507.63 60.4 510 57.76 Q 512.37 55.13 513.58 50.3 H 516.92 Z M 541.7 96.17 Q 538.85 96.17 537.12 94.89 Q 535.38 93.6 534.6 91.4 Q 533.81 89.19 533.81 86.51 Q 533.81 83.03 534.34 79.35 Q 534.86 75.66 535.39 72.37 Q 535.91 69.08 535.91 66.93 Q 535.91 65.65 535.58 64.89 Q 535.24 64.13 534.28 64.13 Q 533.28 64.13 532.09 65.56 Q 530.9 66.98 529.89 70.5 L 527.33 69.85 Q 527.56 68.52 528.25 66.79 Q 528.94 65.07 530.1 63.42 Q 531.27 61.78 532.93 60.7 Q 534.58 59.63 536.78 59.63 Q 539.95 59.63 541.36 61.5 Q 542.77 63.36 542.77 66.79 Q 542.77 68.8 542.45 71.59 Q 542.12 74.38 541.7 77.36 Q 541.28 80.35 540.95 83.12 Q 540.63 85.88 540.63 87.91 Q 540.63 88.77 540.86 89.7 Q 541.09 90.62 541.72 91.22 Q 542.35 91.83 543.47 91.83 Q 545.18 91.83 546.87 90.1 Q 548.56 88.38 550.08 85.45 Q 551.59 82.52 552.81 78.96 Q 554.02 75.4 554.71 71.66 Q 555.4 67.91 555.4 64.55 Q 555.4 63.53 555.36 62.41 Q 555.33 61.29 555.23 60.4 H 562.16 Q 562.26 61.22 562.27 61.67 Q 562.28 62.13 562.28 62.73 Q 562.28 64.02 562.13 65.8 Q 561.98 67.59 561.7 70.18 Q 561.42 72.77 560.93 76.5 Q 560.53 79.84 560.28 81.96 Q 560.04 84.08 559.88 85.36 Q 559.71 86.63 559.65 87.43 Q 559.6 88.24 559.6 88.96 Q 559.6 90.17 559.96 90.9 Q 560.32 91.62 561.18 91.62 Q 562.23 91.62 563.47 90.22 Q 564.71 88.82 565.71 85.3 L 568.28 85.95 Q 568.04 87.28 567.39 89.01 Q 566.74 90.73 565.62 92.38 Q 564.5 94.02 562.89 95.1 Q 561.28 96.17 559.11 96.17 Q 556.49 96.17 555.02 94.56 Q 553.55 92.95 553.55 89.85 Q 553.55 88.03 553.86 86.11 Q 554.16 84.2 554.51 82.08 H 554.35 Q 552.22 87.72 550.15 90.78 Q 548.07 93.84 545.99 95 Q 543.92 96.17 541.7 96.17 Z M 580.9 96.17 Q 577.59 96.17 575.42 94.38 Q 573.25 92.6 572.2 89.57 Q 571.15 86.53 571.15 82.85 Q 571.15 76.06 573.35 70.83 Q 575.56 65.6 580.03 62.62 Q 584.49 59.63 591.19 59.63 Q 592.05 59.63 593.1 59.69 Q 594.15 59.75 594.92 59.86 Q 595.23 57.11 595.5 54.78 Q 595.76 52.44 596.02 50.65 Q 596.28 48.85 596.51 47.89 Q 595.3 47.96 593.93 48.02 Q 592.57 48.08 591.47 48.15 L 591.75 44.51 Q 594.9 44.51 596.77 44.21 Q 598.63 43.9 599.67 43.46 Q 600.71 43.02 601.25 42.55 H 603.86 Q 603.23 46.94 602.56 52.42 Q 601.9 57.9 601.04 65.32 Q 600.55 69.9 600.06 74.33 Q 599.57 78.76 599.24 82.45 Q 598.91 86.14 598.91 88.52 Q 598.91 89.82 599.22 90.75 Q 599.52 91.67 600.52 91.67 Q 601.57 91.67 602.79 90.24 Q 604 88.82 605 85.3 L 607.64 85.95 Q 607.41 87.28 606.73 89.01 Q 606.05 90.73 604.93 92.38 Q 603.81 94.02 602.19 95.1 Q 600.57 96.17 598.4 96.17 Q 595.79 96.17 594.36 94.56 Q 592.94 92.95 592.94 89.85 Q 592.94 88.03 593.15 86.29 Q 593.36 84.55 593.73 82.43 H 593.57 Q 591.75 88.05 589.56 91.04 Q 587.36 94.02 585.15 95.1 Q 582.93 96.17 580.9 96.17 Z M 582.74 91.85 Q 584.82 91.85 586.77 89.59 Q 588.72 87.33 590.32 83.58 Q 591.91 79.84 592.85 75.45 Q 593.38 72.98 593.76 70.02 Q 594.13 67.07 594.5 63.5 Q 593.59 63.15 592.36 63 Q 591.12 62.85 590.09 62.85 Q 587.34 62.85 585.33 64.1 Q 583.33 65.35 581.97 67.42 Q 580.62 69.5 579.81 72.02 Q 579.01 74.54 578.67 77.14 Q 578.33 79.74 578.33 82.03 Q 578.33 86.39 579.37 89.12 Q 580.41 91.85 582.74 91.85 Z M 617.63 59.63 Q 620.8 59.63 622.26 61.69 Q 623.72 63.76 623.72 67.19 Q 623.72 69.15 623.34 71.9 Q 622.97 74.66 622.46 77.76 Q 621.94 80.86 621.57 83.8 Q 621.2 86.74 621.2 89.1 Q 621.2 90.41 621.66 91.04 Q 622.13 91.67 622.99 91.67 Q 624.07 91.67 625.3 90.24 Q 626.54 88.82 627.54 85.3 L 630.11 85.95 Q 629.83 87.42 629.12 89.19 Q 628.41 90.97 627.26 92.54 Q 626.12 94.12 624.5 95.14 Q 622.88 96.17 620.78 96.17 Q 617.35 96.17 615.84 94.35 Q 614.34 92.53 614.34 89.15 Q 614.34 86.42 614.73 83.55 Q 615.13 80.68 615.63 77.81 Q 616.13 74.94 616.53 72.17 Q 616.93 69.41 616.93 66.84 Q 616.93 65.84 616.55 64.98 Q 616.18 64.13 615.25 64.13 Q 614.24 64.13 612.98 65.56 Q 611.72 66.98 610.72 70.5 L 608.15 69.85 Q 608.39 68.52 609.09 66.79 Q 609.79 65.07 610.96 63.42 Q 612.14 61.78 613.79 60.7 Q 615.43 59.63 617.63 59.63 Z M 621.1 43.67 Q 622.95 43.67 624.12 44.95 Q 625.3 46.24 625.26 48.27 Q 625.23 50.23 623.97 51.5 Q 622.71 52.77 620.92 52.77 Q 619.1 52.77 617.9 51.5 Q 616.69 50.23 616.72 48.27 Q 616.76 46.24 618.07 44.95 Q 619.38 43.67 621.1 43.67 Z M 650.81 59.63 Q 654.63 59.63 657.7 61.43 Q 660.77 63.22 662.57 66.68 Q 664.36 70.13 664.36 75.05 Q 664.36 80.63 662.3 85.47 Q 660.23 90.31 656.38 93.24 Q 652.53 96.17 647.07 96.17 Q 642.43 96.17 639.4 94.06 Q 636.36 91.95 634.89 88.35 Q 633.42 84.76 633.42 80.42 Q 633.42 74.77 635.51 70.04 Q 637.6 65.3 641.51 62.46 Q 645.42 59.63 650.81 59.63 Z M 649.76 62.9 Q 647 62.83 644.98 64.89 Q 642.97 66.96 641.86 70.46 Q 640.75 73.96 640.7 78.23 Q 640.66 80.51 640.97 83.06 Q 641.29 85.6 642.09 87.81 Q 642.9 90.01 644.31 91.41 Q 645.72 92.81 647.87 92.86 Q 650.34 92.9 652.07 91.39 Q 653.79 89.87 654.86 87.46 Q 655.92 85.04 656.44 82.31 Q 656.97 79.58 657.04 77.18 Q 657.11 74.91 656.83 72.44 Q 656.55 69.97 655.75 67.8 Q 654.96 65.63 653.51 64.28 Q 652.07 62.94 649.76 62.9 Z M 680.81 96.17 Q 677.83 96.17 675.16 95.26 Q 672.48 94.35 670.83 92.61 Q 669.17 90.87 669.17 88.47 Q 669.17 86.72 670.19 85.64 Q 671.2 84.55 672.67 84.55 Q 674.23 84.55 675.12 85.58 Q 676.01 86.6 676.01 87.96 Q 676.01 88.45 675.88 89 Q 675.75 89.54 675.45 90.1 Q 675.94 91.36 677.56 92.13 Q 679.18 92.9 680.79 92.9 Q 684.34 92.9 686.01 91.29 Q 687.67 89.68 687.67 87.02 Q 687.67 85.32 686.45 84 Q 685.22 82.68 683.33 81.49 Q 681.44 80.3 679.39 79.11 Q 676.94 77.64 674.98 76.22 Q 673.02 74.8 671.91 73.13 Q 670.8 71.46 670.8 69.29 Q 670.8 66.75 672.34 64.55 Q 673.88 62.36 676.7 60.99 Q 679.51 59.63 683.31 59.63 Q 686.02 59.63 688.48 60.49 Q 690.94 61.36 692.54 62.95 Q 694.14 64.55 694.14 66.77 Q 694.14 68.36 693.18 69.41 Q 692.22 70.46 690.71 70.46 Q 689.24 70.46 688.34 69.46 Q 687.44 68.47 687.44 67.17 Q 687.44 66.61 687.57 66.09 Q 687.7 65.58 688 65.04 Q 687.58 63.99 686.29 63.35 Q 684.99 62.71 683.08 62.71 Q 681.72 62.71 680.38 63.32 Q 679.04 63.92 678.13 65.01 Q 677.22 66.09 677.22 67.61 Q 677.22 68.82 677.91 69.82 Q 678.6 70.81 679.95 71.78 Q 681.3 72.74 683.26 73.96 Q 685.71 75.38 688.29 76.99 Q 690.87 78.6 692.61 80.69 Q 694.35 82.78 694.35 85.76 Q 694.35 88.77 692.62 91.13 Q 690.89 93.49 687.84 94.83 Q 684.78 96.17 680.81 96.17 Z" fill="currentColor"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxNmY4ODU4Yy02ODY5LTQ2N2QtYmFhNS1mYjMyZmJjOGJiNTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaG1g0ErKP0z1H+0zcgB/kykAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiZjdhYTljZS01NmVlLTRiMGItODA4Yy03ODdiYjFjY2M3OWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonkpjZmtek0n2l4sGgEr0eAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg88KZg2W380LN4TfIcRj0Q/Z4o3zwy1Q4ICFVuSUnsVakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOB93RLHT5XEP10SF82yMaQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHyXTjvhbSoy9Q4pOHHddTjof57LCKLqnkDbS2CYvxa6ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSl/Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE2Zjg4NThjLTY4NjktNDY3ZC1iYWE1LWZiMzJmYmM4YmI1MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQyM2Q4YmJhLTM2OWEtNDcyYi1iZDExLTc4ZjljOTQzZWU0MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDzwpmDZbfzQs3hN8hxGPRD9nijfPDLVDggIVW5JSexVqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggx3EFZ5UdumUlYNx2Pdb0WX7Q7pFv60u0+YekHx4XxGGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7IRPaX3+fskAbRk0MwhrImwApYS3oU4ceqxG4zOrddd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMPIU5me2waysiwx+D9MEM3ofqGds3CQGkk5BN4Fj8+apE3A2a9tQQ9OCldZzYQgcT2hOo10sBBg/alrz6SFEUY=</c2pa:manifest></metadata></svg>
+</a>
+</footer>
+
+<template id="cara-sello"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z" fill-rule="evenodd"/></svg></template>
+<script src="app.js"></script>
+</body>
+</html>

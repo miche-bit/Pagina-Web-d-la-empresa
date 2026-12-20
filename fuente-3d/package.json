@@ -1,0 +1,12 @@
+{
+  "name": "miche-sello3d",
+  "private": true,
+  "description": "Sello en metal de Miche Studios (Three.js). Genera public/sello3d.js",
+  "scripts": {
+    "build": "esbuild sello3d.js --bundle --format=esm --minify --target=es2020 --legal-comments=eof --outfile=../public/sello3d.js"
+  },
+  "devDependencies": {
+    "three": "0.187.0",
+    "esbuild": "0.28.2"
+  }
+}
