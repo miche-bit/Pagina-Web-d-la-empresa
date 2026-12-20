@@ -1,12 +1,15 @@
 # Miche Studios — sitio web
 
-Web de 爪丨匚卄乇.studios. HTML, CSS y JavaScript sin dependencias, servidos por un `server.js` de Node que tampoco necesita instalar nada.
+Web de 爪丨匚卄乇.studios. HTML, CSS y JavaScript sin frameworks, servidos por un `server.js` de Node. Los documentos firmados (presupuestos y liquidaciones en PDF) usan las dependencias de `package.json`.
 
 ## Probar en tu PC
 
 ```bash
-node server.js
+npm install
+npm start
 ```
+
+Sin variables, la web funciona y el panel de documentos queda desactivado. Para probarlo, copia `.env.example` a `.env`, rellénalo y arranca con `node --env-file=.env server.js`.
 
 Abre http://localhost:3000
 
@@ -14,7 +17,7 @@ Abre http://localhost:3000
 
 1. Sube esta carpeta a un repositorio de GitHub.
 2. En Railway: New Project → Deploy from GitHub repo → elige el repositorio.
-3. Railway detecta `package.json` y ejecuta `npm start`. No hace falta configurar variables.
+3. Railway detecta `package.json` y ejecuta `npm start`. Pon las variables de `.env.example` en Settings → Variables (ver "Configurar en Railway" más abajo).
 4. En Settings → Networking → Generate Domain (o conecta tu dominio propio).
 
 ## Dónde cambiar cada cosa
