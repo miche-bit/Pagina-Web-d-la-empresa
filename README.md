@@ -1,6 +1,6 @@
 # Miche Studios — sitio web
 
-Web de 爪丨匚卄乇.studios. HTML, CSS y JavaScript sin frameworks, servidos por un `server.js` de Node. Los documentos firmados (presupuestos y liquidaciones en PDF) usan las dependencias de `package.json`.
+Web de 爪丨匚卄乇.studios: HTML, CSS y JavaScript servidos por un `server.js` de Node. El servidor también genera y firma los documentos en PDF (solicitud, presupuesto y liquidación), para lo que usa dos dependencias: `pdf-lib` y `qrcode-generator`.
 
 ## Probar en tu PC
 
@@ -9,16 +9,15 @@ npm install
 npm start
 ```
 
-Sin variables, la web funciona y el panel de documentos queda desactivado. Para probarlo, copia `.env.example` a `.env`, rellénalo y arranca con `node --env-file=.env server.js`.
-
-Abre http://localhost:3000
+Abre http://localhost:3000. Sin variables, la web funciona, el servidor firma con una clave temporal y el panel de documentos queda desactivado. Para probarlo todo, copia `.env.example` a `.env`, rellénalo y arranca con `node --env-file=.env server.js`.
 
 ## Publicar en Railway
 
 1. Sube esta carpeta a un repositorio de GitHub.
 2. En Railway: New Project → Deploy from GitHub repo → elige el repositorio.
-3. Railway detecta `package.json` y ejecuta `npm start`. Pon las variables de `.env.example` en Settings → Variables (ver "Configurar en Railway" más abajo).
-4. En Settings → Networking → Generate Domain (o conecta tu dominio propio).
+3. Railway detecta `package.json`, instala las dependencias y ejecuta `npm start`.
+4. En Variables, añade las de `.env.example`: al menos `FIRMA_CLAVE_PRIVADA`, `ADMIN_CLAVE` y `SITIO_URL` (ver "Documentos firmados" más abajo).
+5. En Settings → Networking → Generate Domain (o conecta tu dominio propio).
 
 ## Dónde cambiar cada cosa
 
@@ -28,7 +27,9 @@ Abre http://localhost:3000
 | Colores, tipografía y diseño | `public/estilos.css` (los colores están al principio, en `:root`) |
 | Animaciones, sonido, pantalla de entrada | `public/app.js` |
 | Sello en metal de la portada (Three.js) | `fuente-3d/sello3d.js` → genera `public/sello3d.js` |
-| Cabeceras de seguridad y caché | `server.js` |
+| Cabeceras de seguridad, caché y rutas de documentos | `server.js` |
+| Precios, cláusulas y diseño de los PDF | `documentos.js` |
+| Panel privado y página de verificación | `public/admin.html`, `public/verificar.html` |
 
 ## Qué trae
 
