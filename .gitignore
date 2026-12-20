@@ -1,0 +1,5 @@
+node_modules/
+fuente-3d/node_modules/
+.env
+.env.*
+.DS_Store
