@@ -9,14 +9,14 @@ npm install
 npm start
 ```
 
-Abre http://localhost:3000. Sin las variables de entorno de abajo, el servidor firma con una clave temporal y el panel de documentos queda desactivado.
+Abre http://localhost:3000. Sin variables, la web funciona, el servidor firma con una clave temporal y el panel de documentos queda desactivado. Para probarlo todo, copia `.env.example` a `.env`, rellénalo y arranca con `node --env-file=.env server.js`.
 
 ## Publicar en Railway
 
 1. Sube esta carpeta a un repositorio de GitHub.
 2. En Railway: New Project → Deploy from GitHub repo → elige el repositorio.
 3. Railway detecta `package.json`, instala las dependencias y ejecuta `npm start`.
-4. En Variables, añade `FIRMA_CLAVE_PRIVADA`, `ADMIN_CLAVE` y `SITIO_URL` (ver "Documentos firmados" más abajo).
+4. En Variables, añade las de `.env.example`: al menos `FIRMA_CLAVE_PRIVADA`, `ADMIN_CLAVE` y `SITIO_URL` (ver "Documentos firmados" más abajo).
 5. En Settings → Networking → Generate Domain (o conecta tu dominio propio).
 
 ## Dónde cambiar cada cosa
