@@ -142,6 +142,8 @@ function cargar(ruta) {
     return null;
   }
   const ext = path.extname(ruta).toLowerCase();
+  // Las páginas llevan %SITIO% donde va la dirección pública (vista previa al compartir, canonical)
+  if (ext === '.html') datos = Buffer.from(datos.toString('utf8').replaceAll('%SITIO%', SITIO));
   const entrada = {
     datos,
     tipo: TIPOS[ext] || 'application/octet-stream',
@@ -153,6 +155,22 @@ function cargar(ruta) {
   cache.set(ruta, entrada);
   return entrada;
 }
+
+// robots.txt y sitemap.xml se generan con la dirección pública de SITIO_URL
+function archivoVirtual(texto, tipo) {
+  const datos = Buffer.from(texto);
+  return { datos, tipo, br: zlib.brotliCompressSync(datos), gz: zlib.gzipSync(datos, { level: 9 }),
+    etag: '"' + crypto.createHash('sha1').update(datos).digest('base64').slice(0, 16) + '"', ext: '.txt' };
+}
+const VIRTUALES = {
+  '/robots.txt': archivoVirtual(
+    'User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /verificar.html\nDisallow: /api/\n' +
+    (SITIO ? `\nSitemap: ${SITIO}/sitemap.xml\n` : ''), 'text/plain; charset=utf-8'),
+  '/sitemap.xml': archivoVirtual(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    ['/', '/aviso-legal.html'].map(u => `  <url><loc>${SITIO}${u}</loc></url>`).join('\n') + '\n</urlset>\n',
+    'application/xml; charset=utf-8'),
+};
 
 const servidor = http.createServer((req, res) => {
   for (const [k, v] of Object.entries(SEGURIDAD)) res.setHeader(k, v);
@@ -181,7 +199,7 @@ const servidor = http.createServer((req, res) => {
     return res.end('Prohibido');
   }
 
-  const archivo = cargar(ruta);
+  const archivo = VIRTUALES[pathname] || cargar(ruta);
   if (!archivo) {
     const pagina404 = cargar(path.join(RAIZ, '404.html'));
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
