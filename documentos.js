@@ -9,6 +9,16 @@ const path = require('path');
 const { PDFDocument, StandardFonts, rgb, degrees } = require('pdf-lib');
 const qrcodeMod = require('qrcode-generator');
 const qrcode = qrcodeMod.default || qrcodeMod;
+const { zonaCuba } = require('./hora-cuba');
+
+/** Un dato que la persona puede corregir: el mensaje se le enseña tal cual. Cualquier otro error es nuestro y se queda en el registro. */
+class DatoNoValido extends Error { constructor(mensaje) { super(mensaje); this.codigo = 400; } }
+
+/** El día y la hora que marca el reloj en Cuba: una solicitud de las nueve de la noche es de hoy, no de mañana. */
+function ahoraEnCuba(momento = new Date()) {
+  const [fecha, hora] = momento.toLocaleString('sv-SE', { timeZone: zonaCuba(momento) }).split(' ');
+  return { fecha, hora: hora.slice(0, 5) };
+}
 
 /* ---------- Catálogo: la única fuente de precios válida ---------- */
 const CATALOGO = {
@@ -40,13 +50,13 @@ const textoPlazo = (min, max) => {
 
 // Misma lógica que el cotizador de la web, pero aquí es la que vale
 function calcular({ base, extras = [], mant = false, vip = false }) {
-  const b = CATALOGO.base[base];
-  if (!b) throw new Error('Tipo de proyecto no válido');
+  const b = Object.hasOwn(CATALOGO.base, base) && CATALOGO.base[base];
+  if (!b) throw new DatoNoValido('Tipo de proyecto no válido');
   const lineas = [{ concepto: b.nombre, detalle: 'Servicio principal', importe: b.precio }];
   let [min, max] = b.dias;
   for (const nombre of [...new Set(extras)]) {
-    const ex = CATALOGO.extras[nombre];
-    if (!ex) throw new Error('Función no válida');
+    const ex = Object.hasOwn(CATALOGO.extras, nombre) && CATALOGO.extras[nombre];
+    if (!ex) throw new DatoNoValido('Función no válida');
     if ((ex.incluido || []).includes(base)) continue;
     lineas.push({ concepto: nombre, detalle: 'Función adicional', importe: ex.precio });
     min += Math.ceil(ex.dias / 2); max += ex.dias;
@@ -64,9 +74,15 @@ let privada, publica, claveTemporal = false;
 (function cargarClave() {
   const v = (process.env.FIRMA_CLAVE_PRIVADA || '').trim();
   if (v) {
-    privada = v.includes('BEGIN')
-      ? crypto.createPrivateKey(v.replace(/\\n/g, '\n'))
-      : crypto.createPrivateKey({ key: Buffer.from(v, 'base64'), format: 'der', type: 'pkcs8' });
+    try {
+      privada = v.includes('BEGIN')
+        ? crypto.createPrivateKey(v.replace(/\\n/g, '\n'))
+        : crypto.createPrivateKey({ key: Buffer.from(v, 'base64'), format: 'der', type: 'pkcs8' });
+    } catch {
+      // Mejor no arrancar que firmar documentos que después no se puedan comprobar
+      console.error('ERROR: FIRMA_CLAVE_PRIVADA no es una clave válida. Cópiala entera, o genera otra con «npm run claves».');
+      process.exit(1);
+    }
   } else {
     // Sin clave configurada: una temporal. Los documentos dejan de verificarse al reiniciar.
     privada = crypto.generateKeyPairSync('ed25519').privateKey;
@@ -82,8 +98,7 @@ const desdeB64u = (s) => Buffer.from(String(s), 'base64url');
 // Folio: prefijo, fecha y cinco caracteres sin letras confusas (sin I, L, O, U)
 const ALFABETO = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 function nuevoFolio(tipo) {
-  const f = new Date(), bytes = crypto.randomBytes(5);
-  const fecha = [f.getUTCFullYear() % 100, f.getUTCMonth() + 1, f.getUTCDate()].map((x) => String(x).padStart(2, '0')).join('');
+  const bytes = crypto.randomBytes(5), fecha = hoy().slice(2).replaceAll('-', '');
   return `MS-${tipo}-${fecha}-${[...bytes].map((x) => ALFABETO[x & 31]).join('')}`;
 }
 
@@ -265,7 +280,7 @@ async function crearPDF(doc, urlVerificacion) {
   y = Math.min(y1, y2) - 6;
 
   /* Conceptos */
-  tituloSeccion(doc.tipo === 'L' ? 'Resumen del proyecto' : 'Servicios contratados');
+  tituloSeccion({ S: 'Servicios solicitados', P: 'Servicios contratados', L: 'Resumen del proyecto' }[doc.tipo]);
   const xImp = W - M;
   pg.drawText('CONCEPTO', { x: M, y: y - 8, size: 7.5, font: F.sansB, color: C.gris });
   derecha('IMPORTE', xImp, y - 8, 7.5, F.sansB, C.gris);
@@ -362,13 +377,18 @@ async function crearPDF(doc, urlVerificacion) {
 }
 
 /* ---------- Los tres documentos ---------- */
-const hoy = () => new Date().toISOString().slice(0, 10);
+const hoy = () => ahoraEnCuba().fecha;
 const sumaDias = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
+const hora12 = (h) => { const [H, M] = h.split(':').map(Number); return `${((H + 11) % 12) + 1}:${String(M).padStart(2, '0')} ${H < 12 ? 'a. m.' : 'p. m.'}`; };
+
+// La fecha del aviso de privacidad que se acepta. Al cambiar el texto de public/aviso-legal.html se cambia también aquí (lo vigila una prueba).
+const AVISO_DEL = '2026-12-25';
 
 const CLAUSULAS_DATOS = 'Datos personales: los datos del cliente se usan solo para preparar y ejecutar este proyecto y comunicarse con él. No se venden ni se ceden a terceros, y el cliente puede pedir su eliminación en cualquier momento.';
 
 function solicitud(entrada) {
-  const c = calcular(entrada);
+  const c = calcular(entrada), aceptado = ahoraEnCuba();
   const doc = {
     tipo: 'S', folio: nuevoFolio('S'), fecha: hoy(), cliente: entrada.cliente,
     lineas: c.lineas, subtotal: c.subtotal, recargo: c.recargo, total: c.total,
@@ -394,23 +414,24 @@ function solicitud(entrada) {
       ...(c.vip ? ['Servicio VIP: recargo del 30 % sobre lo contratado, espera reducida a la mitad, respuesta el mismo día y tres rondas de ajustes. Miche Studios atiende un solo proyecto VIP a la vez.'] : []),
       'Validez: los precios de esta estimación se mantienen durante 15 días naturales desde su emisión.',
       CLAUSULAS_DATOS,
+      `Aceptación: el cliente marcó la casilla del aviso de privacidad, en su versión del ${fechaLarga(AVISO_DEL)}, el ${fechaLarga(aceptado.fecha)} a las ${hora12(aceptado.hora)} (hora de Cuba).`,
     ],
     firmas: false,
   };
   return doc;
 }
 
-const numero = (v) => { const n = Math.round(Number(v) * 100) / 100; if (!Number.isFinite(n) || n < 0 || n > 1e6) throw new Error('Importe no válido'); return n; };
+const numero = (v) => { const n = Math.round(Number(v) * 100) / 100; if (!Number.isFinite(n) || n < 0 || n > 1e6) throw new DatoNoValido('Importe no válido'); return n; };
 
 function presupuesto(e) {
-  const lineas = (e.lineas || []).filter((l) => l && l.concepto).slice(0, 25).map((l) => ({ concepto: limpiar(l.concepto, 140), detalle: limpiar(l.detalle, 140), importe: numero(l.importe) }));
-  if (!lineas.length) throw new Error('Añade al menos un concepto');
+  const lineas = (Array.isArray(e.lineas) ? e.lineas : []).filter((l) => l && l.concepto).slice(0, 25).map((l) => ({ concepto: limpiar(l.concepto, 140), detalle: limpiar(l.detalle, 140), importe: numero(l.importe) }));
+  if (!lineas.length) throw new DatoNoValido('Añade al menos un concepto');
   const subtotal = lineas.reduce((s, l) => s + l.importe, 0);
   const vip = !!e.vip, recargo = vip ? Math.round(subtotal * CATALOGO.recargoVip * 100) / 100 : 0, total = Math.round((subtotal + recargo) * 100) / 100;
   const inicial = Math.ceil(total / 2 * 100) / 100, cuota = e.mant ? Math.round(CATALOGO.mantenimiento * (vip ? 1 + CATALOGO.recargoVip : 1)) : 0;
   const validez = Math.min(60, Math.max(5, parseInt(e.validez, 10) || 15));
   const fecha = hoy(), entrega = fechaISO(e.entrega);
-  if (!entrega) throw new Error('Indica la fecha de entrega');
+  if (!entrega) throw new DatoNoValido('Indica la fecha de entrega');
   return {
     tipo: 'P', folio: nuevoFolio('P'), fecha, referencia: limpiar(e.referencia, 40), cliente: e.cliente,
     lineas, subtotal, recargo, total, importe2: inicial, fecha2: entrega,
@@ -440,14 +461,14 @@ function presupuesto(e) {
 }
 
 function liquidacion(e) {
-  const lineas = (e.lineas || []).filter((l) => l && l.concepto).slice(0, 25).map((l) => ({ concepto: limpiar(l.concepto, 140), detalle: limpiar(l.detalle, 140), importe: numero(l.importe) }));
-  if (!lineas.length) throw new Error('Añade al menos un concepto');
+  const lineas = (Array.isArray(e.lineas) ? e.lineas : []).filter((l) => l && l.concepto).slice(0, 25).map((l) => ({ concepto: limpiar(l.concepto, 140), detalle: limpiar(l.detalle, 140), importe: numero(l.importe) }));
+  if (!lineas.length) throw new DatoNoValido('Añade al menos un concepto');
   const subtotal = lineas.reduce((s, l) => s + l.importe, 0);
   const vip = !!e.vip, recargo = vip ? Math.round(subtotal * CATALOGO.recargoVip * 100) / 100 : 0;
   const total = Math.round((subtotal + recargo) * 100) / 100, pagado = numero(e.pagado || 0);
-  if (pagado > total) throw new Error('Lo pagado supera el total');
+  if (pagado > total) throw new DatoNoValido('Lo pagado supera el total');
   const pendiente = Math.round((total - pagado) * 100) / 100, limite = fechaISO(e.limitePago);
-  if (!limite) throw new Error('Indica la fecha límite de pago');
+  if (!limite) throw new DatoNoValido('Indica la fecha límite de pago');
   return {
     tipo: 'L', folio: nuevoFolio('L'), fecha: hoy(), referencia: limpiar(e.referencia, 40), cliente: e.cliente,
     lineas, subtotal, recargo, total, importe2: pendiente, fecha2: limite,
@@ -475,10 +496,11 @@ function liquidacion(e) {
 const CONTROL = /[\u0000-\u0008\u000B-\u001F\u007F]/g;
 function limpiar(v, max) { return String(v ?? '').replace(CONTROL, '').replace(/[ \t]+/g, ' ').trim().slice(0, max); }
 function fechaISO(v) { const s = String(v || ''); return /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) ? s : ''; }
-function cliente(c = {}) {
+function cliente(datos) {
+  const c = datos && typeof datos === 'object' ? datos : {};
   const r = { nombre: limpiar(c.nombre, 80), negocio: limpiar(c.negocio, 80), lugar: limpiar(c.lugar, 80), correo: limpiar(c.correo, 100), tel: limpiar(c.tel, 30) };
-  if (r.nombre.length < 2) throw new Error('Falta el nombre del cliente');
-  if (r.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.correo)) throw new Error('Correo no válido');
+  if (r.nombre.length < 2) throw new DatoNoValido('Falta el nombre del cliente');
+  if (r.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.correo)) throw new DatoNoValido('Correo no válido');
   return r;
 }
 
@@ -491,16 +513,17 @@ async function emitir(tipo, entrada, base) {
       idea: limpiar(entrada.idea, 600), cuando: limpiar(entrada.cuando, 40), pago: limpiar(entrada.pago, 40),
       tengo: Array.isArray(entrada.tengo) ? entrada.tengo.slice(0, 4).map((t) => limpiar(t, 20)) : [], ref: limpiar(entrada.ref, 200),
     };
-    if (!e.cliente.lugar) throw new Error('Falta el país y la ciudad');
-    if (e.idea.length < 20) throw new Error('Falta la descripción del proyecto');
+    if (!e.cliente.lugar) throw new DatoNoValido('Falta el país y la ciudad');
+    if (e.idea.length < 20) throw new DatoNoValido('Falta la descripción del proyecto');
+    if (entrada.acepta !== true) throw new DatoNoValido('Marca la casilla del aviso de privacidad para que podamos usar tus datos en el presupuesto.');
     doc = solicitud(e);
   } else if (tipo === 'P') doc = presupuesto({ ...entrada, cliente: cliente(entrada.cliente) });
   else if (tipo === 'L') doc = liquidacion({ ...entrada, cliente: cliente(entrada.cliente) });
-  else throw new Error('Tipo de documento no válido');
+  else throw new DatoNoValido('Tipo de documento no válido');
   const { codigo, huella } = codigoVerificacion(doc);
   doc.huella = huella;
   const url = `${base}/verificar.html#${codigo}`;
-  return { folio: doc.folio, pdf: await crearPDF(doc, url) };
+  return { folio: doc.folio, codigo, doc, pdf: await crearPDF(doc, url) };
 }
 
-module.exports = { emitir, verificarCodigo, calcular, CATALOGO, claveTemporal: () => claveTemporal };
+module.exports = { emitir, verificarCodigo, calcular, ahoraEnCuba, CATALOGO, AVISO_DEL, claveTemporal: () => claveTemporal };

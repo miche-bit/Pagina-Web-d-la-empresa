@@ -1,11 +1,12 @@
 {
   "name": "miche-studios-web",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Sitio web de Miche Studios",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "test": "node --test \"pruebas/*.test.js\"",
     "claves": "node generar-claves.js"
   },
   "dependencies": {
@@ -13,7 +14,7 @@
     "qrcode-generator": "2.0.4"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "license": "UNLICENSED"
 }

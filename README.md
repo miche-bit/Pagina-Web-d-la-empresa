@@ -7,6 +7,7 @@ Web de 爪丨匚卄乇.studios: HTML, CSS y JavaScript servidos por un `server.j
 ```bash
 npm install
 npm start
+npm test      # 36 pruebas: precios, documentos, panel, proyectos, cabeceras y accesos
 ```
 
 Abre http://localhost:3000. Sin variables, la web funciona, el servidor firma con una clave temporal y el panel de documentos queda desactivado. Para probarlo todo, copia `.env.example` a `.env`, rellénalo y arranca con `node --env-file=.env server.js`.
@@ -26,8 +27,14 @@ Abre http://localhost:3000. Sin variables, la web funciona, el servidor firma co
 | Textos, servicios, proyectos, WhatsApp e Instagram | `public/index.html` |
 | Colores, tipografía y diseño | `public/estilos.css` (los colores están al principio, en `:root`) |
 | Animaciones, sonido, pantalla de entrada | `public/app.js` |
+| Los proyectos que se apilan, y el ojo de IslaVisual | `public/proyectos.js`, `public/ojo3d.js` |
+| Pantallas de los proyectos, en AVIF y WebP | `public/capturas/` |
+| Estilos del panel, la verificación y el aviso legal | `public/documentos.css` |
 | Sello en metal de la portada (Three.js) | `fuente-3d/sello3d.js` → genera `public/sello3d.js` |
-| Cabeceras de seguridad, caché y rutas de documentos | `server.js` |
+| Cabeceras de seguridad, rutas de documentos y panel | `server.js` |
+| Compresión y caché de los archivos | `estaticos.js` |
+| La hora de Cuba | `hora-cuba.js` |
+| Cuánto tarda cada página | `tiempos.js` |
 | Precios, cláusulas y diseño de los PDF | `documentos.js` |
 | Panel privado y página de verificación | `public/admin.html`, `public/verificar.html` |
 
@@ -37,12 +44,16 @@ Abre http://localhost:3000. Sin variables, la web funciona, el servidor firma co
 - Portada con el sello en metal delante del logotipo gigante, sobre una malla de color que se mueve despacio. El sello sigue al cursor, se gira arrastrándolo y "sella" al tocarlo.
 - Menú flotante de vidrio, franjas cruzadas con los servicios y un pie con el logotipo a todo lo ancho.
 - Servicios en bento: seis piezas de distintos tamaños y colores, cada una con su animación (solo corren cuando están a la vista). Al pasar el cursor por una, las demás se desenfocan.
-- El sello se dibuja solo al hacer scroll y "sella" con un golpe.
+- **El problema, contado con el scroll:** seis mensajes sin contestar («¿precio?», «¿todavía lo tienes?») vuelan a su hueco en una página de producto que los responde, y a las 11:52 de la noche llega un pedido. En un teléfono muy bajo, acostado o con «reducir movimiento», se ve todo quieto.
+- **Cinco compromisos:** cada uno dibuja una pieza del sello y el quinto lo entinta con un golpe. El primero enseña cuántos datos ha gastado la página de verdad, medidos en el navegador de quien la visita (unos 260 KB la primera vez), frente a los 2.559 KB de una portada típica en el teléfono (HTTP Archive, julio de 2025).
+- Lo que se mueve sin parar se detiene con «Pausar el movimiento», debajo de las franjas.
 - Cotizador por funciones con servicio VIP: suma un 30 % a todo lo contratado (también al mantenimiento) y reduce la espera a la mitad (50 % menos de tiempo). Lo que incluye se explica en la tarjeta y en las preguntas frecuentes.
-- Ficha del cliente en el cotizador. Nombre, país y ciudad y la descripción del proyecto son obligatorios; el resto es opcional. Al enviar, la web revisa los campos y redacta un mensaje ordenado (datos, proyecto, estimación, necesidades, material y una referencia como MS-261218-AB12) que se abre en WhatsApp o en la aplicación de SMS, o se copia. Los datos no pasan por el servidor.
+- Ficha del cliente en el cotizador. Nombre, país y ciudad y la descripción del proyecto son obligatorios; el resto es opcional. Hay que marcar la casilla del aviso de privacidad: el servidor la exige y escribe en el PDF el día y la hora. Después, la web redacta un mensaje ordenado (datos, proyecto, estimación, necesidades, material y folio) que se abre en WhatsApp o en la aplicación de SMS, o se copia. El servidor usa los datos en el momento para firmar el PDF y no guarda nada.
 - Contacto con el sello de puntos de tinta: se reúne al llegar y se dispersa con el cursor o el dedo.
 - El sello en metal solo se descarga si el navegador tiene WebGL, nunca con el ahorro de datos activado ni en redes 2G (unos 130 KB comprimidos). Sin él, la portada muestra el sello de tinta.
-- El proyecto de Zona Beats aparece dentro de un navegador que se endereza al hacer scroll, y la foto de "Nosotros" flota con el scroll.
+- **Proyectos recientes:** Zona Beats, Vitrina e IslaVisual, cada uno en una lámina con su propio color que tapa a la anterior al bajar. Las pantallas son capturas de las aplicaciones de verdad con datos inventados. En la primera, la tienda cambia de color con el beat; en la segunda se recorre la tienda y llega un pedido; en la tercera vive el ojo de IslaVisual, que mira al cursor. IslaVisual va sin enlace porque es privada, y sus pacientes son personajes de novela.
+- Las pantallas de los proyectos bajan cuando la persona llega a ellas: unos 180 KB en un teléfono. Con ahorro de datos baja solo la primera de Zona Beats y el ojo se queda en foto. Acostado, con «reducir movimiento» o sin JavaScript, las láminas se leen una debajo de otra.
+- La foto de "Nosotros" flota con el scroll.
 - Escala de rojos en OKLCH (950 a 50) con contrastes comprobados: 700 para botones y texto rojo sobre papel, 300 para acentos sobre fondo oscuro.
 - Línea roja bajo el menú que avanza con la lectura, y preguntas frecuentes que se abren con la altura animada (en navegadores que lo permiten).
 - Respeta "reducir movimiento" del sistema: sin animaciones, todo visible.
@@ -71,19 +82,24 @@ Sin `FIRMA_CLAVE_PRIVADA`, el servidor usa una clave temporal y la verificación
 
 El servidor no guarda los documentos: **guarda tú una copia de cada PDF que emitas.**
 
+Las fechas y los folios llevan el día de Cuba. Si cambias el texto de `public/aviso-legal.html`, cambia también su fecha y `AVISO_DEL` en `documentos.js`: es la versión que el cliente acepta, y una prueba avisa si no coinciden.
+
 ## Seguridad y rendimiento
 
 - Política de contenido estricta (CSP): solo se ejecuta código de este dominio, sin scripts ni estilos en línea.
 - HSTS, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` y `Permissions-Policy`.
 - Solo acepta GET y HEAD, salvo las tres rutas de documentos (`/api/solicitud`, `/api/verificar`, `/api/admin/documento`), que exigen JSON, venir de la propia web y tienen límite de peticiones. Los precios se calculan en el servidor: no se pueden alterar desde el navegador.
 - Bloquea rutas que intentan salir de `public/`.
-- Archivos comprimidos con Brotli/gzip y en memoria; fuentes e íconos con caché de un año.
+- Tras cinco contraseñas malas, el panel se bloquea 15 minutos para esa IP. En Railway la IP sale de `X-Real-IP`, que escribe Railway; `X-Forwarded-For` la puede inventar cualquiera y antes servía para saltarse el bloqueo.
+- Un error nuestro va al registro en JSON (`@evento:error_api` en Railway). La persona lee un aviso útil, nunca el detalle.
+- Archivos comprimidos con Brotli o gzip y en memoria. Estilos y código llevan su huella en la dirección (`app.js?v=…`) y se guardan un año: al publicar un cambio, cada teléfono baja lo nuevo solo.
+- `/salud` responde `{"ok":true}`: ponla en Railway como «Healthcheck Path».
 - No usa cookies ni rastreadores: no hace falta aviso de cookies.
-- La ficha del cliente se procesa solo en el navegador: limpia caracteres de control, limita la longitud de cada campo y codifica el mensaje antes de abrir WhatsApp o SMS.
+- La ficha del cliente se limpia y se limita en el navegador y otra vez en el servidor.
 
 ## Fuentes
 
-Noto Serif JP, Lora y Anton, todas con licencia SIL OFL (libres para uso comercial). Las licencias están en `public/fonts/LICENCIAS.txt`.
+Noto Serif JP y Lora, las dos con licencia SIL OFL (libres para uso comercial). Las licencias están en `public/fonts/LICENCIAS.txt`.
 
 ## Volver a generar el sello en metal
 

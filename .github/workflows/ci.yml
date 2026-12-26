@@ -1,0 +1,28 @@
+# Pasa las pruebas en cada PR y en cada cambio de main. Tarda menos de un minuto.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-fund
+      - name: Avisos de seguridad en las librerías
+        run: npm audit --audit-level=high
+      - run: npm test
