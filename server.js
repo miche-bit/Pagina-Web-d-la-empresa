@@ -17,7 +17,7 @@ const anotar = (level, message, datos = {}) => console.log(JSON.stringify({ leve
 
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon',
   '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8',
 };
 
@@ -128,7 +128,7 @@ async function api(req, res, ruta) {
 
 /* ---------- Páginas y archivos ---------- */
 const web = estaticos.crear({ carpeta: PUBLICA, tipos: TIPOS });
-web.preparar(['/estilos.css', '/app.js', '/sello3d.js']);
+web.preparar(['/estilos.css', '/app.js', '/sello3d.js', '/proyectos.js', '/ojo3d.js']);
 // Las páginas llevan %SITIO% donde va la dirección pública (vista previa al compartir, canonical)
 const pagina = (req, res, rel, estado = 200) => web.pagina(req, res, { rel, estado, armar: (html) => html.replaceAll('%SITIO%', SITIO) });
 

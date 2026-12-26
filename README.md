@@ -7,7 +7,7 @@ Web de 爪丨匚卄乇.studios: HTML, CSS y JavaScript servidos por un `server.j
 ```bash
 npm install
 npm start
-npm test      # 30 pruebas: precios, documentos, panel, cabeceras y accesos
+npm test      # 36 pruebas: precios, documentos, panel, proyectos, cabeceras y accesos
 ```
 
 Abre http://localhost:3000. Sin variables, la web funciona, el servidor firma con una clave temporal y el panel de documentos queda desactivado. Para probarlo todo, copia `.env.example` a `.env`, rellénalo y arranca con `node --env-file=.env server.js`.
@@ -27,6 +27,9 @@ Abre http://localhost:3000. Sin variables, la web funciona, el servidor firma co
 | Textos, servicios, proyectos, WhatsApp e Instagram | `public/index.html` |
 | Colores, tipografía y diseño | `public/estilos.css` (los colores están al principio, en `:root`) |
 | Animaciones, sonido, pantalla de entrada | `public/app.js` |
+| Los proyectos que se apilan, y el ojo de IslaVisual | `public/proyectos.js`, `public/ojo3d.js` |
+| Pantallas de los proyectos, en AVIF y WebP | `public/capturas/` |
+| Estilos del panel, la verificación y el aviso legal | `public/documentos.css` |
 | Sello en metal de la portada (Three.js) | `fuente-3d/sello3d.js` → genera `public/sello3d.js` |
 | Cabeceras de seguridad, rutas de documentos y panel | `server.js` |
 | Compresión y caché de los archivos | `estaticos.js` |
@@ -42,13 +45,15 @@ Abre http://localhost:3000. Sin variables, la web funciona, el servidor firma co
 - Menú flotante de vidrio, franjas cruzadas con los servicios y un pie con el logotipo a todo lo ancho.
 - Servicios en bento: seis piezas de distintos tamaños y colores, cada una con su animación (solo corren cuando están a la vista). Al pasar el cursor por una, las demás se desenfocan.
 - **El problema, contado con el scroll:** seis mensajes sin contestar («¿precio?», «¿todavía lo tienes?») vuelan a su hueco en una página de producto que los responde, y a las 11:52 de la noche llega un pedido. En un teléfono muy bajo, acostado o con «reducir movimiento», se ve todo quieto.
-- **Cinco compromisos:** cada uno dibuja una pieza del sello y el quinto lo entinta con un golpe. El primero enseña cuántos datos ha gastado la página de verdad, medidos en el navegador de quien la visita (unos 275 KB la primera vez), frente a los 2.559 KB de una portada típica en el teléfono (HTTP Archive, julio de 2025).
+- **Cinco compromisos:** cada uno dibuja una pieza del sello y el quinto lo entinta con un golpe. El primero enseña cuántos datos ha gastado la página de verdad, medidos en el navegador de quien la visita (unos 260 KB la primera vez), frente a los 2.559 KB de una portada típica en el teléfono (HTTP Archive, julio de 2025).
 - Lo que se mueve sin parar se detiene con «Pausar el movimiento», debajo de las franjas.
 - Cotizador por funciones con servicio VIP: suma un 30 % a todo lo contratado (también al mantenimiento) y reduce la espera a la mitad (50 % menos de tiempo). Lo que incluye se explica en la tarjeta y en las preguntas frecuentes.
 - Ficha del cliente en el cotizador. Nombre, país y ciudad y la descripción del proyecto son obligatorios; el resto es opcional. Hay que marcar la casilla del aviso de privacidad: el servidor la exige y escribe en el PDF el día y la hora. Después, la web redacta un mensaje ordenado (datos, proyecto, estimación, necesidades, material y folio) que se abre en WhatsApp o en la aplicación de SMS, o se copia. El servidor usa los datos en el momento para firmar el PDF y no guarda nada.
 - Contacto con el sello de puntos de tinta: se reúne al llegar y se dispersa con el cursor o el dedo.
 - El sello en metal solo se descarga si el navegador tiene WebGL, nunca con el ahorro de datos activado ni en redes 2G (unos 130 KB comprimidos). Sin él, la portada muestra el sello de tinta.
-- El proyecto de Zona Beats aparece dentro de un navegador que se endereza al hacer scroll, y la foto de "Nosotros" flota con el scroll.
+- **Proyectos recientes:** Zona Beats, Vitrina e IslaVisual, cada uno en una lámina con su propio color que tapa a la anterior al bajar. Las pantallas son capturas de las aplicaciones de verdad con datos inventados. En la primera, la tienda cambia de color con el beat; en la segunda se recorre la tienda y llega un pedido; en la tercera vive el ojo de IslaVisual, que mira al cursor. IslaVisual va sin enlace porque es privada, y sus pacientes son personajes de novela.
+- Las pantallas de los proyectos bajan cuando la persona llega a ellas: unos 180 KB en un teléfono. Con ahorro de datos baja solo la primera de Zona Beats y el ojo se queda en foto. Acostado, con «reducir movimiento» o sin JavaScript, las láminas se leen una debajo de otra.
+- La foto de "Nosotros" flota con el scroll.
 - Escala de rojos en OKLCH (950 a 50) con contrastes comprobados: 700 para botones y texto rojo sobre papel, 300 para acentos sobre fondo oscuro.
 - Línea roja bajo el menú que avanza con la lectura, y preguntas frecuentes que se abren con la altura animada (en navegadores que lo permiten).
 - Respeta "reducir movimiento" del sistema: sin animaciones, todo visible.
@@ -94,7 +99,7 @@ Las fechas y los folios llevan el día de Cuba. Si cambias el texto de `public/a
 
 ## Fuentes
 
-Noto Serif JP, Lora y Anton, todas con licencia SIL OFL (libres para uso comercial). Las licencias están en `public/fonts/LICENCIAS.txt`.
+Noto Serif JP y Lora, las dos con licencia SIL OFL (libres para uso comercial). Las licencias están en `public/fonts/LICENCIAS.txt`.
 
 ## Volver a generar el sello en metal
 

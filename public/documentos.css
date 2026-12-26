@@ -1,0 +1,38 @@
+/* Verificación y panel de documentos */
+.doc-pagina h2{font-size:22px;margin:28px 0 10px}
+.doc-form{display:grid;gap:14px;margin-top:24px}
+.doc-form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.doc-form input:not([type=checkbox]):not([type=radio]),.doc-form textarea{width:100%;min-height:46px;padding:10px 12px;font:16px/1.4 var(--texto);color:var(--tinta);background:#FBF8F2;border:1.5px solid #CFC6B6;border-radius:10px}
+.doc-form textarea{resize:vertical}
+.doc-form input:focus-visible,.doc-form textarea:focus-visible{outline:none;border-color:var(--tinta);box-shadow:0 0 0 3px rgba(163,36,24,.28)}
+.doc-form .btn{justify-self:start}
+.doc-resultado{margin-top:24px;padding:0;border-radius:12px}
+.doc-resultado:not(:empty){padding:20px 22px;background:#FBF8F2;border:1.5px solid #CFC6B6;color:var(--tinta)}
+.doc-resultado.valido{border-color:#2E7D4F;background:#F1F8F3}
+.doc-resultado.no-valido{border-color:var(--rojo-700);background:#FFF5F3}
+.doc-veredicto{font:900 24px/1.2 var(--titulo);margin-bottom:6px}
+.valido .doc-veredicto{color:#1F6B40}
+.no-valido .doc-veredicto{color:var(--rojo-700)}
+.doc-datos{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:14px 0 0}
+.doc-datos dt{font-weight:600}
+.doc-datos dd{margin:0;overflow-wrap:anywhere}
+.doc-aviso{margin-top:12px;font-weight:600;color:var(--rojo-700)}
+.doc-tipo{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+.doc-tipo legend{font-weight:600;margin-bottom:6px}
+.doc-tipo label,.doc-check{display:flex !important;align-items:center;gap:8px;font-weight:400 !important}
+.doc-rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.doc-lineas{display:grid;gap:10px}
+.doc-linea{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr) 44px;gap:10px;align-items:end}
+.doc-quitar{width:44px;height:46px;border:1.5px solid #CFC6B6;border-radius:10px;background:none;font-size:22px;cursor:pointer;color:var(--rojo-700)}
+.doc-total{font-size:18px}
+.doc-estado{min-height:1.4em;font-weight:600}
+@media (max-width:640px){.doc-rejilla{grid-template-columns:minmax(0,1fr)}.doc-linea{grid-template-columns:minmax(0,1fr) 44px}.doc-linea label{grid-column:1}.doc-quitar{grid-column:2;grid-row:1}}
+
+/* Aviso legal */
+.nav-legal{position:sticky}
+.legal{max-width:720px;margin:0 auto;padding:clamp(48px,7vw,96px) var(--borde);display:grid;gap:14px}
+.legal h1{font-size:clamp(34px,5vw,52px)}
+.legal h2{font-size:24px;margin-top:22px}
+.legal p{color:#D9D2C5}
+.legal-fecha{font-style:italic;color:var(--tenue)!important}
+.legal a{color:var(--papel);text-underline-offset:3px}

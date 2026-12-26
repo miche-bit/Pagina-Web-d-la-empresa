@@ -786,21 +786,14 @@
     const io = alVerse(peso, (v) => { if (v) { pesar(); io.disconnect(); } }, '-12% 0px');
   }
 
-  /* ---------- Zona Beats: la onda del reproductor ---------- */
-  {
-    const onda = $('#zb-onda');
-    let html = '';
-    for (let i = 0; i < 48; i++) {
-      const h = 18 + Math.abs(Math.sin(i * 0.55) * 60 + Math.sin(i * 1.7) * 22);
-      html += `<span data-h="${Math.min(100, h).toFixed(0)}" data-d="${(-(i % 7) * 0.2).toFixed(1)}"></span>`;
-    }
-    onda.innerHTML = html;
-    onda.querySelectorAll('span').forEach((s) => {
-      s.style.setProperty('--h', s.dataset.h + '%');
-      s.style.setProperty('--d', s.dataset.d + 's');
-    });
-    const vista = $('.caso-vista');
-    alVerse(vista, (v) => vista.classList.toggle('vivo', v && !RM));
+  /* ---------- Proyectos: las láminas se apilan (proyectos.js llega cuando la sección está cerca) ---------- */
+  if (!RM) {
+    const sec = $('#proyectos');
+    const io = alVerse(sec, (v) => {
+      if (!v) return;
+      io.disconnect();
+      import(sec.dataset.modulo).then((m) => m.montar(sec, { movimiento, sonido, alMover })).catch(() => {}); // sin él se leen igual, una debajo de otra
+    }, '1200px 0px');
   }
 
   /* ---------- Portada: el sello en metal reemplaza a la tinta con un fundido ---------- */

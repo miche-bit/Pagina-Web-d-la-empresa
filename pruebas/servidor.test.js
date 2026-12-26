@@ -51,8 +51,15 @@ test('la dirección pública llega a la vista previa, al mapa del sitio y a robo
 test('estilos, código y sello en metal se guardan un año con su huella', async () => {
   const portada = (await pedir('GET', '/')).texto;
   const con = [...portada.matchAll(/(?:href|src|data-modulo)="((?:\.\/)?[^":?]+\.(?:css|js))\?v=([0-9a-f]{12})"/g)];
-  assert.deepEqual(con.map((x) => x[1]).sort(), ['./sello3d.js', 'app.js', 'estilos.css', 'sin-js.css']);
+  assert.deepEqual(con.map((x) => x[1]).sort(), ['./ojo3d.js', './proyectos.js', './sello3d.js', 'app.js', 'estilos.css', 'sin-js.css']);
   for (const [, ruta, v] of con) assert.match((await pedir('GET', `/${ruta.replace('./', '')}?v=${v}`, { h: { 'accept-encoding': 'br' } })).h['cache-control'], /immutable/, ruta);
+});
+
+test('las pantallas de los proyectos salen con su tipo y el teléfono las guarda un día', async () => {
+  for (const [f, tipo] of [['zona-tel-1-560.avif', 'image/avif'], ['zona-tel-1-280.webp', 'image/webp']]) {
+    const r = await pedir('GET', `/capturas/${f}`);
+    assert.equal(r.estado, 200, f); assert.equal(r.h['content-type'], tipo, 'con «nosniff» y el tipo equivocado, el navegador no la enseña'); assert.match(r.h['cache-control'], /max-age=86400/, f);
+  }
 });
 
 test('no se sale de la carpeta pública ni se cae con direcciones raras', async () => {

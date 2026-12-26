@@ -9,7 +9,7 @@ const { CATALOGO, AVISO_DEL } = require('../documentos');
 
 const leer = (f) => fs.readFileSync(path.join(__dirname, '..', 'public', f), 'utf8');
 const portada = leer('index.html'), aviso = leer('aviso-legal.html');
-const css = leer('estilos.css').replace(/\/\*[\s\S]*?\*\//g, '');
+const css = (leer('estilos.css') + leer('documentos.css')).replace(/\/\*[\s\S]*?\*\//g, '');
 const atributo = (etiqueta, n) => new RegExp(`\\b${n}="([^"]*)"`).exec(etiqueta)?.[1];
 
 test('las nueve partes de una landing, en su orden', () => {
@@ -44,7 +44,7 @@ test('la casilla llega sin marcar, enlaza el aviso y lleva la fecha del aviso pu
 
 test('la cifra de datos que se enseña si el navegador no sabe medir es la de verdad', () => {
   const br = (f) => zlib.brotliCompressSync(fs.readFileSync(path.join(__dirname, '..', 'public', f))).length, tal = (f) => fs.statSync(path.join(__dirname, '..', 'public', f)).size;
-  const kb = Math.round((['index.html', 'estilos.css', 'app.js', 'sello3d.js', 'favicon.svg'].reduce((n, f) => n + br(f), 0) + ['noto-serif-jp-900', 'lora-400', 'lora-400-italic', 'lora-600', 'anton'].reduce((n, f) => n + tal(`fonts/${f}.woff2`), 0)) / 1024);
+  const kb = Math.round((['index.html', 'estilos.css', 'app.js', 'sello3d.js', 'favicon.svg'].reduce((n, f) => n + br(f), 0) + ['noto-serif-jp-900', 'lora-400', 'lora-400-italic', 'lora-600'].reduce((n, f) => n + tal(`fonts/${f}.woff2`), 0)) / 1024);
   const dice = Number(/id="peso-kb">unos (\d+)</.exec(portada)[1]);
   assert.ok(Math.abs(dice - kb) <= 25, `la página dice unos ${dice} KB y pesa ${kb}`);
 });
