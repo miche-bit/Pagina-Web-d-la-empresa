@@ -1,46 +1,31 @@
-// Miche Studios — servidor para Railway: archivos estáticos y documentos firmados (solicitud, presupuesto, liquidación).
+// Miche Studios — servidor para Railway: la web y los documentos firmados (solicitud, presupuesto, liquidación).
 'use strict';
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
-const zlib = require('zlib');
+const http = require('node:http');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const estaticos = require('./estaticos');
+const documentos = require('./documentos');
+const { medir } = require('./tiempos');
 
-const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
+const EN_RAILWAY = !!process.env.RAILWAY_ENVIRONMENT;
 const SITIO = (process.env.SITIO_URL || '').replace(/\/$/, ''); // p. ej. https://michestudios.up.railway.app
-let documentos = null;
-try { documentos = require('./documentos.js'); } catch (e) { console.warn('Documentos desactivados:', e.message); }
-const RAIZ = path.join(__dirname, 'public');
+const PUBLICA = path.join(__dirname, 'public');
+
+/** Una línea JSON por suceso: Railway la entiende y deja buscar por campo. Sin datos de clientes. */
+const anotar = (level, message, datos = {}) => console.log(JSON.stringify({ level, message, ...datos }));
 
 const TIPOS = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.ico': 'image/x-icon',
-  '.woff2': 'font/woff2',
-  '.webmanifest': 'application/manifest+json',
-  '.txt': 'text/plain; charset=utf-8',
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8',
 };
-const COMPRIMIBLE = new Set(['.html', '.css', '.js', '.svg', '.webmanifest', '.txt']);
 
 // Cabeceras de seguridad: solo corre código de este mismo dominio
 const SEGURIDAD = {
   'Content-Security-Policy': [
-    "default-src 'self'",
-    "script-src 'self'",
-    "style-src 'self'",
-    "img-src 'self' data:",
-    "font-src 'self'",
-    "connect-src 'self'",
-    "media-src 'self'",
-    "object-src 'none'",
-    "base-uri 'self'",
-    "form-action 'self'",
-    "frame-ancestors 'none'",
+    "default-src 'self'", "script-src 'self'", "style-src 'self'", "img-src 'self' data:", "font-src 'self'",
+    "connect-src 'self'", "media-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
   ].join('; '),
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -50,8 +35,7 @@ const SEGURIDAD = {
   'Cross-Origin-Opener-Policy': 'same-origin',
 };
 
-/* ---------- API de documentos ---------- */
-// Límite de peticiones por IP y ruta, en memoria
+/* ---------- Quién llama y cuántas veces ---------- */
 const contador = new Map();
 function limitar(clave, max, ventanaMs) {
   const ahora = Date.now(), e = contador.get(clave) || { n: 0, desde: ahora };
@@ -61,170 +45,132 @@ function limitar(clave, max, ventanaMs) {
 }
 setInterval(() => { const ahora = Date.now(); for (const [k, e] of contador) if (ahora - e.desde > 3600e3) contador.delete(k); }, 600e3).unref();
 
-const ipDe = (req) => String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-const json = (res, codigo, datos) => { res.writeHead(codigo, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(datos)); };
-function leerJSON(req, max = 16384) {
-  return new Promise((ok, mal) => {
-    if (!/^application\/json\b/.test(req.headers['content-type'] || '')) return mal(Object.assign(new Error('Formato no válido'), { codigo: 415 }));
-    let tam = 0; const partes = [];
-    req.on('data', (c) => { tam += c.length; if (tam > max) { mal(Object.assign(new Error('Petición demasiado grande'), { codigo: 413 })); req.destroy(); } else partes.push(c); });
-    req.on('end', () => { try { ok(JSON.parse(Buffer.concat(partes).toString('utf8'))); } catch { mal(Object.assign(new Error('JSON no válido'), { codigo: 400 })); } });
-    req.on('error', mal);
-  });
-}
+/**
+ * La IP de la visita. Railway la escribe en X-Real-IP y descarta la que mande el navegador.
+ * X-Forwarded-For no sirve para limitar: fuera de Railway cualquiera la inventa y así se saltaba el bloqueo del panel.
+ */
+const ipDe = (req) => (EN_RAILWAY && String(req.headers['x-real-ip'] || '').trim()) || req.socket.remoteAddress || '';
+
 // Las peticiones POST solo se aceptan desde la propia web
 function mismoOrigen(req) {
-  const origen = req.headers.origin;
-  if (!origen) return false;
-  try { return new URL(origen).host === req.headers.host; } catch { return false; }
+  try { return new URL(req.headers.origin).host === req.headers.host; } catch { return false; }
 }
-const baseDe = (req) => SITIO || `${req.headers['x-forwarded-proto'] === 'https' || process.env.RAILWAY_ENVIRONMENT ? 'https' : 'http'}://${req.headers.host}`;
+const baseDe = (req) => SITIO || `${req.headers['x-forwarded-proto'] === 'https' || EN_RAILWAY ? 'https' : 'http'}://${req.headers.host}`;
+
+/* ---------- API de documentos ---------- */
+const json = (res, codigo, datos) => estaticos.responder(res.req, res, codigo, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...(codigo === 413 ? { Connection: 'close' } : {}) }, Buffer.from(JSON.stringify(datos)));
+const fallo = (codigo, mensaje) => Object.assign(new Error(mensaje), { codigo });
+
+async function leerJSON(req, max = 16384) {
+  if (!/^application\/json\b/.test(req.headers['content-type'] || '')) throw fallo(415, 'Formato no válido.');
+  if (Number(req.headers['content-length'] || 0) > max) throw fallo(413, 'La petición es demasiado grande.');
+  let tam = 0; const partes = [];
+  for await (const c of req) {
+    tam += c.length;
+    if (tam > max) throw fallo(413, 'La petición es demasiado grande.');
+    partes.push(c);
+  }
+  let datos; try { datos = JSON.parse(Buffer.concat(partes).toString('utf8')); } catch { throw fallo(400, 'JSON no válido.'); }
+  if (!datos || typeof datos !== 'object' || Array.isArray(datos)) throw fallo(400, 'JSON no válido.');
+  return datos;
+}
 
 // Contraseña del panel: se compara su huella en tiempo constante
 const CLAVE_ADMIN = process.env.ADMIN_CLAVE || '';
 const huellaClave = (v) => crypto.createHash('sha256').update(String(v)).digest();
-function claveCorrecta(v) { return CLAVE_ADMIN.length >= 12 && crypto.timingSafeEqual(huellaClave(v), huellaClave(CLAVE_ADMIN)); }
+const claveCorrecta = (v) => CLAVE_ADMIN.length >= 12 && crypto.timingSafeEqual(huellaClave(v), huellaClave(CLAVE_ADMIN));
 
-async function api(req, res, pathname) {
-  const ip = ipDe(req);
-  if (!documentos) return json(res, 503, { error: 'Los documentos no están disponibles en este momento.' });
-  if (!mismoOrigen(req)) return json(res, 403, { error: 'Origen no permitido.' });
-  try {
-    if (pathname === '/api/verificar') {
-      if (limitar('v:' + ip, 60, 60e3)) return json(res, 429, { error: 'Demasiadas consultas. Espera un minuto.' });
-      const { codigo } = await leerJSON(req, 4096);
-      return json(res, 200, documentos.verificarCodigo(codigo));
+const RUTAS = {
+  async '/api/verificar'(req, res, ip) {
+    if (limitar('v:' + ip, 60, 60e3)) throw fallo(429, 'Demasiadas consultas. Espera un minuto.');
+    json(res, 200, documentos.verificarCodigo((await leerJSON(req, 4096)).codigo));
+  },
+  async '/api/solicitud'(req, res, ip) {
+    if (limitar('s:' + ip, 8, 10 * 60e3)) throw fallo(429, 'Has generado varias solicitudes seguidas. Espera unos minutos.');
+    enviarPDF(res, await documentos.emitir('S', await leerJSON(req), baseDe(req)));
+  },
+  async '/api/admin/documento'(req, res, ip) {
+    if (!CLAVE_ADMIN) throw fallo(503, 'El panel está desactivado: falta la variable ADMIN_CLAVE.');
+    // Tras 5 contraseñas incorrectas, 15 minutos de bloqueo para esa IP
+    const fallos = contador.get('af:' + ip);
+    if (fallos && fallos.n >= 5 && Date.now() - fallos.desde < 15 * 60e3) throw fallo(429, 'Demasiados intentos fallidos. Espera 15 minutos.');
+    const entrada = await leerJSON(req, 65536);
+    if (!claveCorrecta(entrada.clave)) {
+      limitar('af:' + ip, Infinity, 15 * 60e3);
+      anotar('warn', 'Contraseña incorrecta en el panel de documentos', { evento: 'panel_clave_incorrecta' });
+      throw fallo(401, 'Contraseña incorrecta.');
     }
-    if (pathname === '/api/solicitud') {
-      if (limitar('s:' + ip, 8, 10 * 60e3)) return json(res, 429, { error: 'Has generado varias solicitudes seguidas. Espera unos minutos.' });
-      const entrada = await leerJSON(req);
-      const { folio, pdf } = await documentos.emitir('S', entrada, baseDe(req));
-      return enviarPDF(res, folio, pdf);
-    }
-    if (pathname === '/api/admin/documento') {
-      if (!CLAVE_ADMIN) return json(res, 503, { error: 'El panel está desactivado: falta la variable ADMIN_CLAVE.' });
-      // Tras 5 contraseñas incorrectas, 15 minutos de bloqueo para esa IP
-      const fallos = contador.get('af:' + ip);
-      if (fallos && fallos.n >= 5 && Date.now() - fallos.desde < 15 * 60e3) return json(res, 429, { error: 'Demasiados intentos fallidos. Espera 15 minutos.' });
-      const entrada = await leerJSON(req, 65536);
-      if (!claveCorrecta(entrada.clave)) { limitar('af:' + ip, 1e9, 15 * 60e3); return json(res, 401, { error: 'Contraseña incorrecta.' }); }
-      contador.delete('af:' + ip);
-      const tipo = entrada.tipo === 'L' ? 'L' : 'P';
-      const { folio, pdf } = await documentos.emitir(tipo, entrada, baseDe(req));
-      console.log(`Documento emitido ${folio}`);
-      return enviarPDF(res, folio, pdf);
-    }
-    return json(res, 404, { error: 'No encontrado.' });
-  } catch (e) {
-    return json(res, e.codigo || 400, { error: e.codigo ? e.message : (e.message || 'Datos no válidos.') });
-  }
-}
-function enviarPDF(res, folio, pdf) {
+    contador.delete('af:' + ip);
+    enviarPDF(res, await documentos.emitir(entrada.tipo === 'L' ? 'L' : 'P', entrada, baseDe(req)));
+  },
+};
+
+function enviarPDF(res, { folio, pdf }) {
+  anotar('info', `Documento emitido ${folio}`, { evento: 'documento', folio });
   res.writeHead(200, {
-    'Content-Type': 'application/pdf',
-    'Content-Disposition': `attachment; filename="${folio}.pdf"`,
-    'Content-Length': pdf.length,
-    'Cache-Control': 'no-store',
-    'X-Folio': folio,
+    'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${folio}.pdf"`,
+    'Content-Length': pdf.length, 'Cache-Control': 'no-store', 'X-Folio': folio,
   });
   res.end(pdf);
 }
 
-// Lee los archivos una vez y los guarda en memoria (comprimidos) — el sitio es pequeño
-const cache = new Map();
-function cargar(ruta) {
-  if (cache.has(ruta)) return cache.get(ruta);
-  let datos;
+async function api(req, res, ruta) {
   try {
-    if (!fs.statSync(ruta).isFile()) return null;
-    datos = fs.readFileSync(ruta);
-  } catch {
-    return null;
+    if (!mismoOrigen(req)) throw fallo(403, 'Origen no permitido.');
+    if (!Object.hasOwn(RUTAS, ruta)) throw fallo(404, 'No encontrado.');
+    await RUTAS[ruta](req, res, ipDe(req));
+  } catch (e) {
+    // Los avisos que son para la persona llevan código. Lo demás es un fallo nuestro: va al registro, no a la pantalla.
+    if (!e.codigo) anotar('error', `${ruta}: ${e.message}`, { evento: 'error_api', ruta, detalle: e.stack });
+    if (!res.headersSent) json(res, e.codigo || 500, { error: e.codigo ? e.message : 'No se pudo generar el documento. Inténtalo de nuevo en un momento.' });
   }
-  const ext = path.extname(ruta).toLowerCase();
-  // Las páginas llevan %SITIO% donde va la dirección pública (vista previa al compartir, canonical)
-  if (ext === '.html') datos = Buffer.from(datos.toString('utf8').replaceAll('%SITIO%', SITIO));
-  const entrada = {
-    datos,
-    tipo: TIPOS[ext] || 'application/octet-stream',
-    br: COMPRIMIBLE.has(ext) ? zlib.brotliCompressSync(datos) : null,
-    gz: COMPRIMIBLE.has(ext) ? zlib.gzipSync(datos, { level: 9 }) : null,
-    etag: '"' + require('crypto').createHash('sha1').update(datos).digest('base64').slice(0, 16) + '"',
-    ext,
-  };
-  cache.set(ruta, entrada);
-  return entrada;
 }
 
-// robots.txt y sitemap.xml se generan con la dirección pública de SITIO_URL
-function archivoVirtual(texto, tipo) {
-  const datos = Buffer.from(texto);
-  return { datos, tipo, br: zlib.brotliCompressSync(datos), gz: zlib.gzipSync(datos, { level: 9 }),
-    etag: '"' + crypto.createHash('sha1').update(datos).digest('base64').slice(0, 16) + '"', ext: '.txt' };
-}
+/* ---------- Páginas y archivos ---------- */
+const web = estaticos.crear({ carpeta: PUBLICA, tipos: TIPOS });
+web.preparar(['/estilos.css', '/app.js', '/sello3d.js']);
+// Las páginas llevan %SITIO% donde va la dirección pública (vista previa al compartir, canonical)
+const pagina = (req, res, rel, estado = 200) => web.pagina(req, res, { rel, estado, armar: (html) => html.replaceAll('%SITIO%', SITIO) });
+
 const VIRTUALES = {
-  '/robots.txt': archivoVirtual(
-    'User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /verificar.html\nDisallow: /api/\n' +
-    (SITIO ? `\nSitemap: ${SITIO}/sitemap.xml\n` : ''), 'text/plain; charset=utf-8'),
-  '/sitemap.xml': archivoVirtual(
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ['/', '/aviso-legal.html'].map(u => `  <url><loc>${SITIO}${u}</loc></url>`).join('\n') + '\n</urlset>\n',
-    'application/xml; charset=utf-8'),
+  '/robots.txt': ['text/plain; charset=utf-8', `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /verificar.html\nDisallow: /api/\n${SITIO ? `\nSitemap: ${SITIO}/sitemap.xml\n` : ''}`],
+  '/sitemap.xml': ['application/xml; charset=utf-8', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/aviso-legal.html'].map((u) => `  <url><loc>${SITIO}${u}</loc></url>`).join('\n')}\n</urlset>\n`],
 };
 
-const servidor = http.createServer((req, res) => {
+function servir(req, res) {
   for (const [k, v] of Object.entries(SEGURIDAD)) res.setHeader(k, v);
+  let url, ruta;
+  try { url = new URL(req.url, 'http://x'); ruta = decodeURIComponent(url.pathname); } catch { return texto(res, 400, 'Petición inválida'); }
+  if (req.method === 'POST' && ruta.startsWith('/api/')) return api(req, res, ruta);
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.setHeader('Allow', 'GET, HEAD'); return texto(res, 405, 'Método no permitido'); }
+  if (ruta === '/salud') return json(res, 200, { ok: true });
+  if (Object.hasOwn(VIRTUALES, ruta)) {
+    const [tipo, cuerpo] = VIRTUALES[ruta];
+    return estaticos.responder(req, res, 200, { 'Content-Type': tipo, 'Cache-Control': 'public, max-age=3600' }, Buffer.from(cuerpo));
+  }
+  // Nada de salir de public/ con «../», ni de leer archivos ocultos
+  const rel = path.posix.normalize(ruta.endsWith('/') ? `${ruta}index.html` : ruta);
+  const archivo = path.resolve(PUBLICA, `.${rel}`);
+  if (ruta.includes('\0') || !archivo.startsWith(PUBLICA + path.sep) || path.basename(rel).startsWith('.')) return pagina(req, res, '/404.html', 404);
+  if (/^\/(admin|verificar)\.html$/.test(rel)) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  if (rel.endsWith('.html') ? pagina(req, res, rel) : web.archivo(req, res, rel, url.searchParams.get('v'))) return undefined;
+  return pagina(req, res, '/404.html', 404);
+}
+function texto(res, estado, cuerpo) { res.writeHead(estado, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end(cuerpo); }
 
-  if (req.method === 'POST' && req.url.startsWith('/api/')) {
-    let p; try { p = new URL(req.url, 'http://x').pathname; } catch { p = ''; }
-    return api(req, res, p);
+const servidor = http.createServer((req, res) => {
+  try { servir(req, res); } catch (e) {
+    anotar('error', `${req.method}: ${e.message}`, { evento: 'error', detalle: e.stack });
+    if (!res.headersSent) texto(res, 500, 'Error del servidor. Inténtalo de nuevo.');
   }
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('Método no permitido');
-  }
-
-  // Ruta segura: nada de salir de /public con "../"
-  let pathname;
-  try {
-    pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  } catch {
-    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('Petición inválida');
-  }
-  if (pathname.endsWith('/')) pathname += 'index.html';
-  const ruta = path.normalize(path.join(RAIZ, pathname));
-  if (!ruta.startsWith(RAIZ + path.sep)) {
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('Prohibido');
-  }
-
-  const archivo = VIRTUALES[pathname] || cargar(ruta);
-  if (!archivo) {
-    const pagina404 = cargar(path.join(RAIZ, '404.html'));
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(req.method === 'HEAD' || !pagina404 ? undefined : pagina404.datos);
-  }
-
-  if (/\/(admin|verificar)\.html$/.test(pathname)) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-  const cabeceras = {
-    'Content-Type': archivo.tipo,
-    ETag: archivo.etag,
-    Vary: 'Accept-Encoding',
-    // HTML siempre fresco; fuentes e íconos se guardan un año en el navegador
-    'Cache-Control': archivo.ext === '.html' ? 'no-cache' : archivo.ext === '.woff2' || archivo.ext === '.png' || archivo.ext === '.ico' ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
-  };
-  if (req.headers['if-none-match'] === archivo.etag) {
-    res.writeHead(304, cabeceras);
-    return res.end();
-  }
-  const acepta = req.headers['accept-encoding'] || '';
-  let cuerpo = archivo.datos;
-  if (archivo.br && /\bbr\b/.test(acepta)) { cuerpo = archivo.br; cabeceras['Content-Encoding'] = 'br'; }
-  else if (archivo.gz && /\bgzip\b/.test(acepta)) { cuerpo = archivo.gz; cabeceras['Content-Encoding'] = 'gzip'; }
-  cabeceras['Content-Length'] = cuerpo.length;
-  res.writeHead(200, cabeceras);
-  res.end(req.method === 'HEAD' ? undefined : cuerpo);
 });
+servidor.requestTimeout = 30_000;
+servidor.headersTimeout = 15_000;
+servidor.keepAliveTimeout = 65_000;
+medir();
+servidor.listen(PORT, () => { const { port } = servidor.address(); anotar('info', `Miche Studios en http://localhost:${port}`, { evento: 'arranque', puerto: port }); });
 
-servidor.listen(PORT, () => console.log(`Miche Studios en http://localhost:${PORT}`));
+// Railway avisa antes de cambiar de versión: se termina lo que está en marcha y se cierra
+for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { servidor.close(() => process.exit(0)); setTimeout(() => process.exit(0), 5000).unref(); });
+
+module.exports = { servidor };

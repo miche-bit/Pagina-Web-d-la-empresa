@@ -158,5 +158,6 @@ export function montar(zona, escenario, d, { reducido = false, alTocar = () => {
 
   medir();
   pintar();
-  return { lienzo, detener() { ctl.abort(); io.disconnect(); cancelAnimationFrame(raf); renderer.dispose(); } };
+  const siempreQuieto = reducido;
+  return { lienzo, pausar(v) { reducido = siempreQuieto || v; mover(); }, detener() { ctl.abort(); io.disconnect(); cancelAnimationFrame(raf); renderer.dispose(); } };
 }

@@ -12,7 +12,7 @@
     try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
   };
   const modulo3d = !red.saveData && !/(^|-)2g$/.test(red.effectiveType || '') && conWebGL()
-    ? import('./sello3d.js').catch(() => null)
+    ? import(document.currentScript.dataset.modulo).catch(() => null)
     : Promise.resolve(null);
 
   // Corre fn mientras el elemento esté en pantalla
@@ -20,6 +20,31 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => fn(e.isIntersecting)), { rootMargin: margen });
     io.observe(el);
     return io;
+  };
+
+  // Todo lo que se mueve solo (franjas, malla, dibujos de los servicios, sello en metal) se detiene con un botón
+  const movimiento = {
+    pausado: false, alCambiar: new Set(),
+    poner(v) {
+      this.pausado = v;
+      document.documentElement.classList.toggle('en-pausa', v);
+      const boton = $('#pausar');
+      boton.textContent = v ? 'Reanudar el movimiento' : 'Pausar el movimiento';
+      boton.setAttribute('aria-pressed', String(v));
+      this.alCambiar.forEach((fn) => fn(v));
+    },
+  };
+  if (RM) $('.pausa').hidden = true;
+  else $('#pausar').addEventListener('click', () => movimiento.poner(!movimiento.pausado));
+
+  // Qué parte del camino entre a y b lleva recorrida p, de 0 a 1
+  const tramo = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  // Corre fn como mucho una vez por cuadro mientras se mueve la página
+  const alMover = (fn) => {
+    let pendiente = false;
+    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; fn(); }); } };
+    addEventListener('scroll', pedir, { passive: true });
+    return pedir;
   };
 
   /* ---------- Sonido: generado con Web Audio, sin archivos ---------- */
@@ -457,7 +482,13 @@
       m.x = (e.clientX - r.left) * k; m.y = (e.clientY - r.top) * k; m.dentro = true;
     });
     cv.addEventListener('pointerleave', () => { m.dentro = false; });
-    if (!RM) alVerse(cv, (v) => { if (v && !raf) raf = requestAnimationFrame(cuadro); if (!v && raf) { cancelAnimationFrame(raf); raf = 0; } });
+    let visible = false;
+    const seguir = () => {
+      const anda = visible && !movimiento.pausado;
+      if (anda && !raf) raf = requestAnimationFrame(cuadro);
+      if (!anda && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+    if (!RM) { alVerse(cv, (v) => { visible = v; seguir(); }); movimiento.alCambiar.add(seguir); }
   });
 
   /* ---------- Precios: cotizador por funciones, servicio VIP y ficha del cliente ---------- */
@@ -526,6 +557,7 @@
       lugar: { el: $('#d-lugar'), msg: (v) => (v.length < 2 ? 'Indica tu país y tu ciudad.' : '') },
       idea: { el: $('#d-idea'), msg: (v) => (v.length < 20 ? `Cuéntanos un poco más sobre el proyecto: faltan ${20 - v.length} caracteres.` : '') },
       correo: { el: $('#d-correo'), msg: (v) => (v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Revisa el correo: debe tener la forma nombre@dominio.com.' : '') },
+      acepta: { el: $('#d-acepta'), msg: () => ($('#d-acepta').checked ? '' : 'Marca la casilla para que podamos usar tus datos en el presupuesto.') },
     };
     // Texto limpio: sin caracteres de control y con los espacios normalizados
     const limpio = (v) => String(v || '').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '').replace(/[ \t]+/g, ' ').trim();
@@ -585,7 +617,7 @@
         dato('Webs de referencia', v('ref'));
       }
       if (solicitud && solicitud.folio) lineas.push('', `Folio de la solicitud: ${solicitud.folio}`, 'Te adjunto el PDF firmado de la solicitud.');
-      else lineas.push('', `Referencia: ${referencia()}`);
+      else lineas.push('', `Referencia: ${referencia()}`, 'Acepté el aviso de privacidad de la web.');
       return lineas.join('\n');
     };
 
@@ -610,6 +642,7 @@
         extras: extras.filter((x) => x.checked && !x.disabled).map((x) => x.dataset.nombre),
         mant: mant.checked, vip: vip.checked,
         cliente: { nombre: v('nombre'), negocio: v('negocio'), lugar: v('lugar'), correo: v('correo'), tel: v('tel') },
+        acepta: form.elements.acepta.checked,
         idea: v('idea'), cuando: v('cuando'), pago: v('pago'), ref: v('ref'),
         tengo: [...form.querySelectorAll('input[name=tengo]:checked')].map((x) => x.value),
       };
@@ -668,32 +701,89 @@
     calcular();
   }
 
-  /* ---------- Firma: el sello se dibuja con el scroll ---------- */
+  /* ---------- El problema: las preguntas de siempre se convierten en una web que las contesta ---------- */
   {
-    const firma = $('#firma');
-    const fijar = (tm, tg, to, rel, txt, esc, giro) => {
-      const s = firma.style;
-      s.setProperty('--tm', tm); s.setProperty('--tg', tg); s.setProperty('--to', to);
-      s.setProperty('--relleno', rel); s.setProperty('--texto-op', txt);
-      s.setProperty('--escala', esc); s.setProperty('--giro', giro + 'deg');
+    const sec = $('#problema'), escena = $('.prob-escena', sec), web = $('.prob-web', sec), antes = $('.prob-antes', sec), despues = $('.prob-despues', sec), nota = $('.prob-nota', sec);
+    const burbujas = [...sec.querySelectorAll('.burbuja')].map((el, i) => ({ el, giro: [-3, 2.5, 1.5, -2, 3, -4][i], hueco: el.dataset.a ? $(`[data-hueco="${el.dataset.a}"]`, sec) : null, x: 0, y: 0 }));
+    const suave = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
+    const mover = (el, opacidad, transform) => { el.style.opacity = opacidad; el.style.transform = transform; };
+
+    // Cuánto tiene que viajar cada mensaje para caer en su hueco. Las posiciones no cuentan las transformaciones en marcha.
+    const medir = () => {
+      const lugar = (el) => { let x = 0, y = 0, e = el; while (e && e !== escena) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y }; };
+      for (const b of burbujas) {
+        if (!b.hueco) continue;
+        const d = lugar(b.el), h = lugar(b.hueco);
+        b.x = h.x + Math.min(b.hueco.offsetWidth, 150) / 2 - (d.x + b.el.offsetWidth / 2);
+        b.y = h.y + b.hueco.offsetHeight / 2 - (d.y + b.el.offsetHeight / 2);
+      }
     };
-    if (RM) fijar(0, 0, 0.15, 1, 1, 1, 0);
-    else {
-      let pendiente = false, sellado = false;
-      const tramo = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+    const pintar = () => {
+      const r = sec.getBoundingClientRect(), H = innerHeight, p = tramo(-r.top, 0, r.height - H), llegada = tramo(-r.top, -H * 0.75, 0);
+      if (r.bottom < 0 || r.top > H) return;
+      burbujas.forEach((b, i) => {
+        const a = suave(tramo(llegada, 0.18 + i * 0.13, 0.36 + i * 0.13)); // van llegando, una detrás de otra
+        const k = b.hueco ? suave(tramo(p, 0.16 + i * 0.09, 0.36 + i * 0.09)) : 0;
+        const fuera = b.hueco ? tramo(k, 0.72, 0.94) : tramo(p, 0.68, 0.74); // el «¿Hola?» de las 11:47 ya no hace falta
+        mover(b.el, a * (1 - fuera), `translate(${b.x * k}px, ${b.y * k + (1 - a) * 26 - Math.sin(k * Math.PI) * 34}px) rotate(${b.giro * (1 - k)}deg) scale(${0.94 + 0.06 * a - 0.26 * k})`);
+        if (b.hueco) b.hueco.classList.toggle('dicho', k > 0.9);
+      });
+      const w = suave(tramo(p, 0.02, 0.2));
+      mover(web, w, `translateY(${(1 - w) * 70}px) scale(${0.96 + 0.04 * w})`);
+      nota.style.opacity = w;
+      const cambio = tramo(p, 0.42, 0.56);
+      mover(antes, 1 - tramo(cambio, 0, 0.5), `translateY(${-14 * cambio}px)`);
+      mover(despues, tramo(cambio, 0.5, 1), `translateY(${14 * (1 - cambio)}px)`);
+      const llega = p > 0.8;
+      if (llega !== escena.classList.contains('llega')) { escena.classList.toggle('llega', llega); if (llega) sonido.golpe(); }
+    };
+    const pedir = alMover(() => { if (sec.classList.contains('en-escena')) pintar(); });
+    // En un teléfono muy bajo, o acostado, la tarjeta no cabe entera: ahí la sección se queda quieta, con todo a la vista
+    const preparar = () => {
+      sec.classList.add('en-escena');
+      const activa = !RM && web.offsetHeight <= escena.clientHeight + 12 && innerHeight > 560;
+      sec.classList.toggle('en-escena', activa);
+      if (!activa) { for (const el of [web, nota, antes, despues, ...burbujas.map((b) => b.el)]) el.removeAttribute('style'); return; }
+      medir(); pedir();
+    };
+    preparar();
+    let ancho = innerWidth, alto = innerHeight; // la barra del navegador sube y baja al deslizar: eso no es un cambio de tamaño
+    addEventListener('resize', () => { if (innerWidth !== ancho || Math.abs(innerHeight - alto) > 160) { ancho = innerWidth; alto = innerHeight; preparar(); } else pedir(); });
+    if (document.fonts) document.fonts.ready.then(preparar);
+  }
+
+  /* ---------- La firma: cada compromiso dibuja una pieza del sello y el quinto lo entinta ---------- */
+  {
+    const firma = $('#firma'), promesas = [...firma.querySelectorAll('.promesa')];
+    if (!RM) {
+      let sellado = false;
       const actualizar = () => {
-        pendiente = false;
-        const r = firma.getBoundingClientRect(), total = r.height - innerHeight;
-        const p = total > 0 ? tramo(-r.top, 0, total) : 1;
-        const rel = tramo(p, 0.52, 0.66);
-        fijar(1 - tramo(p, 0.02, 0.4), 1 - tramo(p, 0.14, 0.52), 1 - rel * 0.85, rel, tramo(p, 0.64, 0.8), 1.06 - 0.06 * rel, -4 * (1 - rel));
-        if (rel >= 1 && !sellado) { sellado = true; sonido.golpe(); }
-        if (p < 0.4) sellado = false;
+        const H = innerHeight, caja = firma.getBoundingClientRect();
+        if (caja.bottom < -H || caja.top > 2 * H) return;
+        const k = promesas.map((li) => tramo(-li.getBoundingClientRect().top, -H * 0.86, -H * 0.5)), tinta = k[4], s = firma.style;
+        for (let i = 0; i < 4; i++) s.setProperty(`--k${i + 1}`, ((1 - k[i]) * 1.01).toFixed(3));
+        s.setProperty('--to', (1 - tinta).toFixed(3));
+        s.setProperty('--relleno', tinta.toFixed(3));
+        s.setProperty('--escala', (1.05 - 0.05 * tinta).toFixed(3));
+        s.setProperty('--giro', `${(-4 * (1 - tinta)).toFixed(2)}deg`);
+        if (tinta >= 1 && !sellado) { sellado = true; sonido.golpe(); }
+        if (tinta < 0.4) sellado = false;
       };
-      addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } }, { passive: true });
-      addEventListener('resize', actualizar);
+      addEventListener('resize', alMover(actualizar));
       actualizar();
     }
+    // Lo que ha bajado de verdad esta página, medido en el navegador de quien la visita
+    const peso = $('#peso'), kb = $('#peso-kb'), TIPICA = 2559;
+    const pesar = () => {
+      const bytes = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')].reduce((n, r) => n + (r.transferSize || 0), 0);
+      if (!bytes) return; // navegadores que no lo cuentan: se queda la cifra medida al publicar
+      const n = Math.max(1, Math.round(bytes / 1024));
+      kb.textContent = n.toLocaleString('es');
+      $('#peso-guardada').hidden = n > 60;
+      peso.style.setProperty('--peso', Math.min(1, n / TIPICA).toFixed(4));
+    };
+    peso.style.setProperty('--peso', 0);
+    const io = alVerse(peso, (v) => { if (v) { pesar(); io.disconnect(); } }, '-12% 0px');
   }
 
   /* ---------- Zona Beats: la onda del reproductor ---------- */
@@ -721,6 +811,8 @@
       reducido: RM, alTocar: sonido.tic, alSellar: sonido.golpe, puntero: $('#inicio'), distancia: 300,
     });
     if (!metal) return;
+    movimiento.alCambiar.add(metal.pausar);
+    if (movimiento.pausado) metal.pausar(true);
     zona.setAttribute('tabindex', '0');
     zona.setAttribute('role', 'img');
     zona.setAttribute('aria-label', 'Sello de Miche Studios en metal. Arrástralo o usa las flechas del teclado para girarlo; pulsa Intro para sellar.');

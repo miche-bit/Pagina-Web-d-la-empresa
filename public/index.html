@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miche Studios</title>
-<meta name="claude:search" content="Sitio web del estudio Miche Studios, que diseña y programa webs, tiendas en línea y apps a medida. Portada con un sello rojo de metal en 3D que sigue al cursor delante del logotipo gigante, servicios en bento animados, un sello que se dibuja al hacer scroll, un cotizador por funciones con servicio VIP (+30 %) y una ficha del cliente que prepara la solicitud para WhatsApp o SMS, la presentación del fundador y un contacto con un sello de puntos de tinta. Estética de tinta, papel y sello japonés.">
+<title>Miche Studios | Webs, tiendas en línea y aplicaciones a medida</title>
 <meta name="description" content="Miche Studios diseña y programa webs, tiendas en línea y apps a medida desde Cuba. Precios por funciones desde 90 USD, pago en USD o PayPal. Escríbenos por WhatsApp.">
 <meta name="theme-color" content="#1B1A17">
 <meta property="og:title" content="Miche Studios | Sitios web, tiendas y aplicaciones a medida">
@@ -26,6 +25,9 @@
 <link rel="preload" href="fonts/lora-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
 <noscript><link rel="stylesheet" href="sin-js.css"></noscript>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Miche Studios","url":"%SITIO%/","image":"%SITIO%/og.png","logo":"%SITIO%/icon-512.png","description":"Diseño y desarrollo de sitios web, tiendas en línea y aplicaciones a medida.","telephone":"+5355633280","priceRange":"desde 90 USD","founder":{"@type":"Person","name":"Julio César"},"address":{"@type":"PostalAddress","addressLocality":"Guantánamo","addressCountry":"CU"},"sameAs":["https://www.instagram.com/jc___michel/"]}
+</script>
 </head>
 <body>
 
@@ -108,6 +110,62 @@
     </div></div>
   </div>
 
+  <p class="pausa"><button type="button" id="pausar" aria-pressed="false">Pausar el movimiento</button></p>
+
+  <!-- El problema: las preguntas de siempre se convierten en una página que las contesta. Sin JavaScript, o con «reducir movimiento», se ve todo quieto. -->
+  <section class="problema" id="problema" aria-labelledby="prob-titulo">
+    <div class="prob-fija">
+      <div class="prob-texto">
+        <div class="prob-antes">
+          <h2 id="prob-titulo">Todos los días, las mismas preguntas.</h2>
+          <p>Vendes por WhatsApp y por los grupos, y funciona. Hasta que contestar se vuelve un trabajo aparte y a las once de la noche ya no llegas a todo.</p>
+        </div>
+        <div class="prob-despues">
+          <p class="prob-giro">Tu web las contesta y a ti te llega el pedido.</p>
+          <p>Precio, existencias, dirección, pago y entrega quedan a la vista a cualquier hora. El teléfono suena cuando alguien ya decidió comprar.</p>
+        </div>
+      </div>
+      <div class="prob-escena" role="img" aria-label="Seis mensajes de clientes preguntan el precio, si queda, dónde es, cómo se paga y si se entrega a domicilio. Una página de producto lo contesta todo y, al final, llega un pedido.">
+        <ul class="prob-chat">
+          <li class="burbuja" data-a="precio">Buenas, ¿precio?<small>7:12 a. m.</small></li>
+          <li class="burbuja" data-a="quedan">¿Todavía lo tienes?<small>9:40 a. m.</small></li>
+          <li class="burbuja" data-a="donde">¿Dónde quedan ustedes?<small>11:05 a. m.</small></li>
+          <li class="burbuja" data-a="pago">¿Aceptas transferencia?<small>3:28 p. m.</small></li>
+          <li class="burbuja" data-a="entrega">¿Me lo llevas a la casa?<small>8:51 p. m.</small></li>
+          <li class="burbuja" data-a="">¿Hola?<small>11:47 p. m.</small></li>
+        </ul>
+        <div class="prob-web">
+          <div class="pw-barra"><i></i><i></i><i></i><span>tunegocio.com</span></div>
+          <div class="pw-cuerpo">
+            <div class="pw-foto">
+              <svg viewBox="0 0 120 140" class="ventilador">
+                <path d="M60 92v26M36 130c0-7 10-12 24-12s24 5 24 12z"/>
+                <g class="aspas"><path d="M60 52C52 40 52 22 62 18c10 4 8 22-2 34zM60 52c14-3 30 6 30 17-9 6-24-3-30-17zM60 52C54 66 37 74 28 67c1-11 17-18 32-15z"/></g>
+                <circle cx="60" cy="52" r="42"/><circle cx="60" cy="52" r="28"/><circle cx="60" cy="52" r="6" class="eje"/>
+              </svg>
+            </div>
+            <div class="pw-ficha">
+              <p class="pw-nombre">Ventilador recargable</p>
+              <p class="pw-precio" data-hueco="precio"><b>120 USD</b></p>
+              <p data-hueco="quedan"><b>Quedan 3</b></p>
+            </div>
+            <dl class="pw-datos">
+              <div><dt>Dónde</dt><dd data-hueco="donde"><b>Calle Martí, Guantánamo</b></dd></div>
+              <div><dt>Pago</dt><dd data-hueco="pago"><b>Transfermóvil, QvaPay o efectivo</b></dd></div>
+              <div><dt>Entrega</dt><dd data-hueco="entrega"><b>Hoy, en la ciudad</b></dd></div>
+            </dl>
+            <span class="pw-pedir">Pedir ahora</span>
+          </div>
+        </div>
+        <div class="prob-pedido">
+          <svg viewBox="0 0 100 100"><path d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z" fill-rule="evenodd"/></svg>
+          <p><b>Pedido nuevo</b>1 ventilador recargable, entrega hoy<small>11:52 p. m.</small></p>
+        </div>
+      </div>
+      <p class="prob-nota">Tienda de ejemplo.</p>
+    </div>
+  </section>
+
   <!-- Servicios: cada uno con su propia animación -->
   <section class="servicios" id="servicios" aria-labelledby="servicios-titulo">
     <div class="sec-cabeza">
@@ -160,20 +218,61 @@
     </ul>
   </section>
 
-  <!-- El sello se dibuja con el scroll -->
+  <!-- Lo que firmamos: cada compromiso dibuja una pieza del sello y el quinto lo entinta -->
   <section class="firma" id="firma" aria-labelledby="firma-titulo">
-    <div class="firma-fija">
-      <svg class="firma-svg" id="firma-svg" viewBox="-4 -4 108 108" aria-hidden="true">
-        <path class="firma-relleno" d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z" fill-rule="evenodd"/>
-        <path class="firma-trazo" pathLength="1" d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z"/>
-        <path class="firma-trazo" pathLength="1" d="M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z"/>
-        <path class="firma-trazo" pathLength="1" d="M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z"/>
-        <path class="firma-trazo firma-glifo" pathLength="1" d="M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z"/>
+    <div class="firma-sello" aria-hidden="true">
+      <svg class="firma-svg" viewBox="-4 -4 108 108">
+        <defs>
+          <path id="s-sello" d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z" fill-rule="evenodd"/>
+          <path id="s-marco" pathLength="1" d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z"/>
+          <path id="s-anillo1" pathLength="1" d="M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z"/>
+          <path id="s-anillo2" pathLength="1" d="M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z"/>
+          <path id="s-glifo" pathLength="1" d="M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z"/>
+        </defs>
+        <use class="firma-huella" href="#s-sello"/>
+        <use class="firma-relleno" href="#s-sello"/>
+        <use class="firma-trazo t1" href="#s-marco"/>
+        <use class="firma-trazo t2" href="#s-anillo1"/>
+        <use class="firma-trazo t3" href="#s-anillo2"/>
+        <use class="firma-trazo t4" href="#s-glifo"/>
       </svg>
-      <div class="firma-texto">
-        <h2 id="firma-titulo">Cada proyecto lleva nuestra firma.</h2>
-        <p>Todos los sitios que entregamos llevan el crédito de Miche Studios en el pie de página, y respondemos por cada uno de ellos.</p>
-      </div>
+    </div>
+    <div class="firma-texto">
+      <h2 id="firma-titulo">Cada proyecto lleva nuestra firma.</h2>
+      <p class="firma-intro">Firmar un trabajo es responder por él. El sello se completa con cinco compromisos.</p>
+      <ul class="promesas">
+        <li class="promesa">
+          <svg class="promesa-pieza" viewBox="-6 -6 112 112" aria-hidden="true"><use href="#s-marco"/><use href="#s-anillo1"/><use href="#s-anillo2"/><use href="#s-glifo"/><use class="esta" href="#s-marco"/></svg>
+          <h3>Abre con mala señal.</h3>
+          <p>Fotos en varios tamaños, letras propias y nada que dependa de otros servidores. Esta página, con su sello en 3D, sirve de prueba.</p>
+          <div class="peso" id="peso">
+            <p class="peso-esta"><span>Hasta aquí, esta página ha gastado</span> <b><span id="peso-kb">unos 280</span> KB de tus datos</b> <span id="peso-guardada" hidden>Ya la tenías guardada de otra visita.</span></p>
+            <div class="peso-barra" aria-hidden="true"><i class="peso-llena"></i></div>
+            <p class="peso-otra">Una portada típica en el teléfono gasta 2.559 KB. <a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener noreferrer">HTTP Archive, julio de 2025</a></p>
+          </div>
+        </li>
+        <li class="promesa">
+          <svg class="promesa-pieza" viewBox="-6 -6 112 112" aria-hidden="true"><use href="#s-marco"/><use href="#s-anillo1"/><use href="#s-anillo2"/><use href="#s-glifo"/><use class="esta" href="#s-anillo1"/></svg>
+          <h3>Nadie te paga de menos.</h3>
+          <p>El total lo calcula el servidor y cada pago se comprueba antes de dar el pedido por bueno. Antes de publicar intentamos engañar a tu web nosotros mismos.</p>
+        </li>
+        <li class="promesa">
+          <svg class="promesa-pieza" viewBox="-6 -6 112 112" aria-hidden="true"><use href="#s-marco"/><use href="#s-anillo1"/><use href="#s-anillo2"/><use href="#s-glifo"/><use class="esta" href="#s-anillo2"/></svg>
+          <h3>Precio y fecha por escrito.</h3>
+          <p>Tu presupuesto es un PDF firmado con el total y la fecha de entrega. Mientras no cambie lo que pides, no cambia el precio. Cualquiera puede <a href="verificar.html">comprobar un documento nuestro</a>.</p>
+        </li>
+        <li class="promesa">
+          <svg class="promesa-pieza" viewBox="-6 -6 112 112" aria-hidden="true"><use href="#s-marco"/><use href="#s-anillo1"/><use href="#s-anillo2"/><use href="#s-glifo"/><use class="esta" href="#s-glifo"/></svg>
+          <h3>Lo que pagas es tuyo.</h3>
+          <p>Con el pago completo recibes el código y todos los accesos. Si un día quieres seguir con otra persona, te lo llevas.</p>
+        </li>
+        <li class="promesa">
+          <svg class="promesa-pieza entera" viewBox="-6 -6 112 112" aria-hidden="true"><use href="#s-sello"/></svg>
+          <h3>Treinta días de garantía.</h3>
+          <p>Si algo falla por nuestro trabajo, lo corregimos sin cobrarte.</p>
+          <a class="btn btn-linea-tinta" href="#precios">Calcular el precio de mi web</a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -222,7 +321,7 @@
         <fieldset class="cot-grupo">
           <legend>Tipo de proyecto</legend>
           <label class="cot-base"><input type="radio" name="base" value="landing" data-nombre="Landing page" data-precio="90" data-dias="5-7" checked><span class="cot-nombre">Landing page</span><span class="cot-precio">desde 90 USD</span><span class="cot-desc">Una sola página para presentar tu negocio, un evento o una oferta.</span><span class="cot-plazo">5 a 7 días</span></label>
-          <label class="cot-base"><input type="radio" name="base" value="web" data-nombre="Web para negocio" data-precio="180" data-dias="10-14"><span class="cot-nombre">Web para negocio</span><span class="cot-precio">desde 180 USD</span><span class="cot-desc">Hasta cinco secciones: inicio, servicios, galería, quiénes somos y contacto.</span><span class="cot-plazo">10 a 14 días</span></label>
+          <label class="cot-base"><input type="radio" name="base" value="web" data-nombre="Web para negocio" data-precio="180" data-dias="10-14"><span class="cot-nombre">Web para negocio</span><span class="cot-precio">desde 180 USD</span><span class="cot-desc">Seis páginas: inicio, nosotros, servicios, portafolio, contacto y aviso de privacidad.</span><span class="cot-plazo">10 a 14 días</span></label>
           <label class="cot-base"><input type="radio" name="base" value="tienda" data-nombre="Tienda en línea" data-precio="350" data-dias="21-28"><span class="cot-nombre">Tienda en línea</span><span class="cot-precio">desde 350 USD</span><span class="cot-desc">Catálogo, carrito, gestión de pedidos y un panel para administrar productos y ventas.</span><span class="cot-plazo">3 a 4 semanas</span></label>
           <label class="cot-base"><input type="radio" name="base" value="app" data-nombre="Aplicación web a medida" data-precio="600" data-dias="28-56"><span class="cot-nombre">Aplicación web a medida</span><span class="cot-precio">desde 600 USD</span><span class="cot-desc">Sistemas de reservas, inventarios o portales para clientes, diseñados según tus procesos.</span><span class="cot-plazo">4 a 8 semanas</span></label>
         </fieldset>
@@ -324,7 +423,11 @@
               </fieldset>
             </div>
           </details>
-          <p class="cot-privacidad campo-ancho">Esta web no guarda tus datos. Se usan solo para generar tu PDF firmado y el mensaje que tú decides enviar. Más información en el <a href="aviso-legal.html">aviso legal</a>.</p>
+          <div class="campo campo-ancho campo-acepta">
+            <label for="d-acepta"><input id="d-acepta" name="acepta" type="checkbox" required aria-describedby="e-acepta d-acepta-ayuda"><span>Acepto que Miche Studios use estos datos para preparar mi presupuesto y responderme, como explica el <a href="aviso-legal.html#datos" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
+            <p class="campo-error" id="e-acepta"></p>
+            <p class="cot-privacidad" id="d-acepta-ayuda">Esta web no guarda tus datos: con ellos genera tu PDF firmado y el mensaje que tú decides enviar.</p>
+          </div>
         </fieldset>
       </div>
       <aside class="cot-resumen" id="cot-resumen">
@@ -449,6 +552,6 @@
 </footer>
 
 <template id="cara-sello"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 0H94A6 6 0 0 1 100 6V94A6 6 0 0 1 94 100H6A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0Z M10.5 6.4H89.5A4.1 4.1 0 0 1 93.6 10.5V89.5A4.1 4.1 0 0 1 89.5 93.6H10.5A4.1 4.1 0 0 1 6.4 89.5V10.5A4.1 4.1 0 0 1 10.5 6.4Z M10.5 8.6H89.5A1.9 1.9 0 0 1 91.4 10.5V89.5A1.9 1.9 0 0 1 89.5 91.4H10.5A1.9 1.9 0 0 1 8.6 89.5V10.5A1.9 1.9 0 0 1 10.5 8.6Z M 27.4 24.26 V 42.41 C 27.4 54.76 26.6 69.21 18.55 80.63 L 19.15 81.35 C 35.65 71.45 36.83 54.89 36.9 42.81 V 29.35 L 45.08 29.15 V 79.77 H 46.93 C 51.95 79.77 54.85 77.79 54.92 77.2 V 28.69 C 58.15 28.42 61.19 28.16 64.03 27.89 C 64.42 47.43 65.94 70.4 72.94 81.29 C 73.99 75.61 76.9 71.32 81.38 70.2 L 81.45 69.41 C 70.63 60.76 66.34 45.58 65.15 27.76 L 69.77 27.17 C 72.08 28.09 73.73 28.09 74.59 27.37 L 65.94 18.65 C 59.41 21.43 47.59 24.92 36.97 27.3 L 27.4 24.26 Z" fill-rule="evenodd"/></svg></template>
-<script src="app.js"></script>
+<script src="app.js" data-modulo="./sello3d.js"></script>
 </body>
 </html>
